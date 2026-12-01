@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Code2, FlaskConical, Handshake, Compass, HeartHandshake, GraduationCap } from "lucide-react";
 import { Button, Eyebrow, PageHero, Reveal, SectionHeading } from "@/components/ui";
 import { jobs } from "@/lib/data";
+import SceneBg from "@/components/SceneBg";
 
 export const metadata: Metadata = { title: "Careers", description: "Join the zyplies: a squad building antifragile AI for banks, lenders and governments across 20+ markets." };
 
@@ -26,7 +27,7 @@ const teams = [
 export default function CareersPage() {
   return (
     <>
-      <PageHero eyebrow="Careers" title="Join the squad." sub="We’re 88 zyplies across Dubai, Dushanbe and beyond, putting AI into the hands of banks and governments in 20+ markets. The problems are hard. The impact is real.">
+      <PageHero scene="grid" eyebrow="Careers" title="Join the squad." sub="We’re 88 zyplies across Dubai, Dushanbe and beyond, putting AI into the hands of banks and governments in 20+ markets. The problems are hard. The impact is real.">
         <Reveal delay={0.5}><div className="mt-10"><Button href="#roles" variant="light">See open roles</Button></div></Reveal>
       </PageHero>
 
@@ -45,8 +46,9 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-28 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="relative overflow-hidden bg-ink py-28 text-white">
+        <SceneBg scene="cube" shade={0.7} />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
             <div>
               <Eyebrow dark>zypl AI Academy</Eyebrow>

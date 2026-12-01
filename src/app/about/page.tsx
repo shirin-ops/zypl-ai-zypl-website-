@@ -4,6 +4,7 @@ import { Award, MapPin } from "lucide-react";
 import { CTABand, Counter, PageHero, Reveal, SectionHeading } from "@/components/ui";
 import { board, team } from "@/lib/data";
 import Timeline from "@/components/Timeline";
+import SceneBg from "@/components/SceneBg";
 
 export const metadata: Metadata = { title: "About us", description: "zypl.ai was born at Stanford and built in emerging markets. We pioneer synthetic data for resilient AI across macro cycles." };
 
@@ -39,7 +40,7 @@ function Person({ p, dark = false }: { p: { name: string; role: string; bio: str
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About us" title="From impossible to reality." sub="zypl.ai was ideated at Stanford and built in emerging markets — where data is scarce, shocks are frequent, and getting credit right changes lives." />
+      <PageHero scene="growth" eyebrow="About us" title="From impossible to reality." sub="zypl.ai was ideated at Stanford and built in emerging markets — where data is scarce, shocks are frequent, and getting credit right changes lives." />
 
       <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
         <div className="grid gap-4 md:grid-cols-3">
@@ -68,8 +69,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-28 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="relative overflow-hidden bg-ink py-28 text-white">
+        <SceneBg scene="swans" shade={0.72} />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading dark eyebrow="Our story" title="Six years. Five continents." />
           <div className="mt-14"><Timeline /></div>
         </div>

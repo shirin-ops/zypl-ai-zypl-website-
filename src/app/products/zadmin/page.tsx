@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BarChart3, Inbox, FileSearch, SlidersHorizontal, Users, ScrollText, Languages, ScanText, Activity, Ban, Landmark, Sparkle } from "lucide-react";
 import DecisionSimulator from "@/components/DecisionSimulator";
 import { Button, CTABand, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
+import SceneBg from "@/components/SceneBg";
 
 export const metadata: Metadata = { title: "zypl.admin — real-time decisioning", description: "Turn trained AI models into live scoring services. Thresholds, stop-factors, SHAP explanations, dashboards, monitoring and audit — in one place." };
 
@@ -30,7 +31,7 @@ const faq = [
 export default function ZAdminPage() {
   return (
     <>
-      <PageHero eyebrow="zypl.admin · decisioning" title="From model to decision. In milliseconds." sub="zypl.admin turns trained AI models into live scoring services. Your risk team controls thresholds, rules and monitoring — without writing a ticket.">
+      <PageHero scene="hub" eyebrow="zypl.admin · decisioning" title="From model to decision. In milliseconds." sub="zypl.admin turns trained AI models into live scoring services. Your risk team controls thresholds, rules and monitoring — without writing a ticket.">
         <Reveal delay={0.5}>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button href="#simulator" variant="light">Try the simulator</Button>
@@ -62,8 +63,9 @@ export default function ZAdminPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-28 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="relative overflow-hidden bg-ink py-28 text-white">
+        <SceneBg scene="scores" shade={0.7} />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading dark eyebrow="The flow" title="Lucid builds it. zypl.admin runs it." />
           <div className="mt-14 grid gap-4 md:grid-cols-4">
             {[["Lucid", "Model trained, validated and exported in one click"], ["zypl.admin", "Thresholds, stop-factors and rules applied"], ["Your LOS", "Application in → score, decision and reasons out over API"], ["Monitoring", "Drift tracked; retrain in Lucid when it’s time"]].map(([t, d], i) => (
@@ -84,7 +86,7 @@ export default function ZAdminPage() {
         <Reveal delay={0.1} className="mt-12"><FAQ items={faq} /></Reveal>
       </section>
 
-      <CTABand title="Put your models to work." sub="See zypl.admin running on your own scenarios in a 30-minute demo." />
+      <CTABand scene="hub" title="Put your models to work." sub="See zypl.admin running on your own scenarios in a 30-minute demo." />
     </>
   );
 }

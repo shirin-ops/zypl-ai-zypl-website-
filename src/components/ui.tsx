@@ -4,6 +4,7 @@ import { motion, useInView, animate, useMotionValue, useTransform } from "framer
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import { usePrefs } from "./Prefs";
+import SceneBg, { type Scene } from "./SceneBg";
 
 export function Reveal({ children, delay = 0, className = "", y = 24 }: { children: React.ReactNode; delay?: number; className?: string; y?: number }) {
   return (
@@ -124,14 +125,12 @@ export function FAQ({ items, dark = false }: { items: { q: string; a: React.Reac
   );
 }
 
-export function CTABand({ title = "See what your data hasn’t seen yet.", sub = "Run a 4-week paid proof of concept on your own portfolio. We go live only when we beat your current model." }: { title?: string; sub?: string }) {
+export function CTABand({ title = "See what your data hasn’t seen yet.", sub = "Run a 4-week paid proof of concept on your own portfolio. We go live only when we beat your current model.", scene = "rings" }: { title?: string; sub?: string; scene?: Scene }) {
   return (
     <section className="px-4 py-24 sm:px-6">
       <Reveal>
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-ink px-6 py-20 text-center text-white sm:px-12">
-          <div className="absolute inset-0 bg-grid opacity-60" />
-          <motion.div className="absolute -left-20 top-0 h-80 w-80 rounded-full bg-brand blur-[120px]" animate={{ x: [0, 80, 0], y: [0, 40, 0] }} transition={{ duration: 12, repeat: Infinity }} />
-          <motion.div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-brand-2 blur-[120px] opacity-70" animate={{ x: [0, -80, 0], y: [0, -40, 0] }} transition={{ duration: 14, repeat: Infinity }} />
+          <SceneBg scene={scene} shade={0.45} pinned={false} />
           <div className="relative">
             <h2 className="font-display mx-auto max-w-3xl text-4xl font-bold leading-[1.02] sm:text-6xl">{title}</h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">{sub}</p>
@@ -146,11 +145,17 @@ export function CTABand({ title = "See what your data hasn’t seen yet.", sub =
   );
 }
 
-export function PageHero({ eyebrow, title, sub, children, dark = true }: { eyebrow: string; title: string; sub: React.ReactNode; children?: React.ReactNode; dark?: boolean }) {
+export function PageHero({ eyebrow, title, sub, children, dark = true, scene }: { eyebrow: string; title: string; sub: React.ReactNode; children?: React.ReactNode; dark?: boolean; scene?: Scene }) {
   return (
     <section className={`relative overflow-hidden pt-32 pb-20 sm:pt-40 ${dark ? "bg-ink text-white" : "bg-paper"}`}>
-      <div className={`absolute inset-0 ${dark ? "bg-grid" : "bg-grid-light"}`} style={{ maskImage: "radial-gradient(ellipse at top, #000 30%, transparent 75%)" }} />
-      {dark && <div className="absolute left-1/2 top-0 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-brand/40 blur-[140px]" />}
+      {scene ? (
+        <SceneBg scene={scene} eager shade={0.5} fadeLeft />
+      ) : (
+        <>
+          <div className={`absolute inset-0 ${dark ? "bg-grid" : "bg-grid-light"}`} style={{ maskImage: "radial-gradient(ellipse at top, #000 30%, transparent 75%)" }} />
+          {dark && <div className="absolute left-1/2 top-0 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-brand/40 blur-[140px]" />}
+        </>
+      )}
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal><Eyebrow dark={dark}>{eyebrow}</Eyebrow></Reveal>
         <h1 className="font-display mt-6 max-w-5xl text-5xl font-bold leading-[0.98] sm:text-7xl md:text-8xl"><WordReveal text={title} /></h1>

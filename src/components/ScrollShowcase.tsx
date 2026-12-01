@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Sparkles, Zap, ShieldCheck } from "lucide-react";
+import SceneBg, { type Scene } from "./SceneBg";
 
 // Revolut-style scroll transition: a full-screen hero frame shrinks into the
 // centre card, a panel with the headline rises behind it, and two side cards slide out.
@@ -47,20 +48,6 @@ function CardUI({ kind }: { kind: "score" | "gen" | "decide" }) {
   );
 }
 
-function DotsBg({ seed = 1, dense = 60 }: { seed?: number; dense?: number }) {
-  const pts = Array.from({ length: dense }, (_, i) => {
-    const r = Math.sin(i * 12.9898 * seed) * 43758.5453;
-    const f = r - Math.floor(r);
-    const g = Math.sin(i * 78.233 * seed) * 12345.678;
-    return { x: f * 100, y: (g - Math.floor(g)) * 100, big: i % 9 === 0 };
-  });
-  return (
-    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-      {pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.big ? 0.7 : 0.35} fill={p.big ? "#9fd0d2" : "rgba(255,255,255,.35)"} />)}
-    </svg>
-  );
-}
-
 export default function ScrollShowcase() {
   const ref = useRef<HTMLDivElement>(null);
   const { w, h } = useViewport();
@@ -96,13 +83,12 @@ export default function ScrollShowcase() {
   const rightX = useTransform(p, [0.46, 0.7], [0, off]);
   const sideScale = useTransform(p, [0.46, 0.7], [0.85, 0.94]);
 
-  const side = (x: MotionValue<number>, kind: "gen" | "decide", grad: string, seed: number) => (
+  const side = (x: MotionValue<number>, kind: "gen" | "decide", scene: Scene) => (
     <motion.div
       style={{ left: (w - cw) / 2, top: cardTop + ch * 0.04, width: cw, height: ch * 0.94, x, opacity: sideOpacity, scale: sideScale }}
-      className={`absolute overflow-hidden rounded-[22px] bg-gradient-to-br ${grad}`}
+      className="absolute overflow-hidden rounded-[22px] bg-[#05090a]"
     >
-      <div className="absolute inset-0 bg-grid opacity-40" />
-      <DotsBg seed={seed} dense={40} />
+      <SceneBg scene={scene} shade={0.25} pinned={false} />
       <div className="absolute bottom-3 left-1/2 origin-bottom" style={{ transform: `translateX(-50%) scale(${s * 1.25})` }}>
         <CardUI kind={kind} />
       </div>
@@ -125,14 +111,12 @@ export default function ScrollShowcase() {
           </Link>
         </motion.div>
 
-        {side(leftX, "gen", "from-[#103d40] via-[#24595b] to-[#6aa9ac]", 3)}
-        {side(rightX, "decide", "from-[#05090a] via-[#103d40] to-[#3d8587]", 7)}
+        {side(leftX, "gen", "cube")}
+        {side(rightX, "decide", "hub")}
 
         {/* centre frame (starts full-screen) */}
-        <motion.div style={{ left, top, width, height, borderRadius: radius }} className="absolute z-10 overflow-hidden bg-gradient-to-br from-[#05090a] via-[#24595b] to-[#6aa9ac] shadow-2xl">
-          <div className="absolute inset-0 bg-grid opacity-50" />
-          <DotsBg seed={1} dense={90} />
-          <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#6aa9ac]/40 blur-[100px]" />
+        <motion.div style={{ left, top, width, height, borderRadius: radius }} className="absolute z-10 overflow-hidden bg-[#05090a] shadow-2xl">
+          <SceneBg scene="scores" eager shade={0.35} pinned={false} />
           <motion.div style={{ opacity: heroText, y: heroY }} className="absolute left-0 top-0 max-w-2xl px-6 pt-28 text-white sm:px-16 sm:pt-36">
             <h2 className="font-display text-5xl font-bold leading-[0.95] sm:text-8xl">Our products</h2>
             <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">Three products that work as one: generate the data you’re missing, build the model, and make the decision.</p>

@@ -3,6 +3,7 @@ import { Upload, ScanSearch, Wand2, Sparkles, BrainCircuit, Rocket, LineChart, L
 import AgentChat from "@/components/AgentChat";
 import LucidHowItWorks from "@/components/LucidHowItWorks";
 import { Button, CTABand, Eyebrow, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
+import SceneBg from "@/components/SceneBg";
 
 export const metadata: Metadata = { title: "Lucid — no-code AutoML for financial institutions", description: "Upload bank data, enrich it with zGAN or zEDGE synthetic data, train, validate and deploy scoring models without writing code." };
 
@@ -26,7 +27,7 @@ const faq = [
 export default function LucidPage() {
   return (
     <>
-      <PageHero eyebrow="Lucid · no-code AutoML" title="Your scoring team, in one platform." sub="Lucid turns bank data into deployed, explainable models — with synthetic data from zGAN or zEDGE built in. No code. No months-long projects.">
+      <PageHero scene="data" eyebrow="Lucid · no-code AutoML" title="Your scoring team, in one platform." sub="Lucid turns bank data into deployed, explainable models — with synthetic data from zGAN or zEDGE built in. No code. No months-long projects.">
         <Reveal delay={0.5}>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button href="#how" variant="light">See how it works</Button>
@@ -44,7 +45,7 @@ export default function LucidPage() {
 
       {/* HOW IT WORKS — animated explainer */}
       <section id="how" className="relative scroll-mt-20 overflow-hidden bg-[#05090a] py-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_15%,#134a4c_0%,transparent_45%),radial-gradient(ellipse_at_50%_100%,#1c4140_0%,transparent_50%),radial-gradient(ellipse_at_10%_60%,#0b1617_0%,transparent_60%)]" />
+        <SceneBg scene="grid" shade={0.82} />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <div className="mb-8 max-w-2xl text-white">
             <Reveal><Eyebrow dark>How Lucid works</Eyebrow></Reveal>
@@ -131,7 +132,7 @@ export default function LucidPage() {
         <Reveal delay={0.1} className="mt-12"><FAQ items={faq} /></Reveal>
       </section>
 
-      <CTABand title="Bring your data. Leave with a model." />
+      <CTABand title="Bring your data. Leave with a model." scene="cube" />
     </>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import HeroVisual from "@/components/HeroVisual";
 import ScrollShowcase from "@/components/ScrollShowcase";
+import SceneBg from "@/components/SceneBg";
 import { AudienceTabs, StackFlow, UseCases, PocTimeline } from "@/components/HomeSections";
 import { Button, CTABand, Counter, Eyebrow, FAQ, Marquee, Reveal, SectionHeading, WordReveal } from "@/components/ui";
 import { news, partners, stats } from "@/lib/data";
@@ -18,9 +19,7 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink pt-32 pb-24 text-white sm:pt-40">
-        <div className="absolute inset-0 bg-grid" style={{ maskImage: "radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%)" }} />
-        <div className="absolute -top-40 left-1/4 h-[32rem] w-[32rem] rounded-full bg-brand/50 blur-[140px]" />
-        <div className="absolute right-0 top-40 h-80 w-80 rounded-full bg-brand-2/30 blur-[120px]" />
+        <SceneBg scene="data" eager shade={0.5} fadeLeft />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <Reveal><Eyebrow dark>Synthetic AI for financial decisions</Eyebrow></Reveal>
@@ -50,7 +49,7 @@ export default function Home() {
         {/* stats */}
         <div className="relative mx-auto mt-24 grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 px-0 sm:mx-6 lg:mx-auto lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="bg-ink p-6 sm:p-8">
+            <div key={s.label} className="bg-[#05090a]/75 p-6 backdrop-blur-md sm:p-8">
               <p className="font-display text-4xl font-bold sm:text-5xl"><Counter to={s.to} prefix={s.prefix} suffix={s.suffix} /></p>
               <p className="mt-2 text-sm text-white/55">{s.label}</p>
             </div>
@@ -68,10 +67,12 @@ export default function Home() {
       </section>
 
       {/* PROBLEM — big statement */}
-      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
+      <section className="relative overflow-hidden bg-ink py-32 text-white">
+        <SceneBg scene="swans" shade={0.66} />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
           <p className="font-display max-w-5xl text-3xl font-bold leading-[1.15] sm:text-5xl">
-            Every model needs history. <span className="text-muted">But the borrowers who need credit most — new, thin-file, in emerging markets — have the least of it. And when a black swan hits, history stops being a guide.</span>
+            Every model needs history. <span className="text-white/55">But the borrowers who need credit most — new, thin-file, in emerging markets — have the least of it. And when a black swan hits, history stops being a guide.</span>
           </p>
         </Reveal>
         <div className="mt-16 grid gap-4 md:grid-cols-3">
@@ -81,24 +82,25 @@ export default function Home() {
             ["$5.2T", "of unmet SME financing demand every year"],
           ].map(([v, l], i) => (
             <Reveal key={v} delay={i * 0.1}>
-              <div className="rounded-3xl border border-line p-8">
+              <div className="rounded-3xl border border-white/15 bg-black/30 p-8 backdrop-blur-md">
                 <p className="font-display text-5xl font-bold text-coral">{v}</p>
-                <p className="mt-3 text-muted">{l}</p>
+                <p className="mt-3 text-white/65">{l}</p>
               </div>
             </Reveal>
           ))}
         </div>
+        </div>
       </section>
 
       {/* AUDIENCES */}
-      <section className="mx-auto max-w-7xl px-4 pb-28 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
         <SectionHeading eyebrow="Who it’s for" title={<>One stack. <span className="text-brand">Three kinds of impact.</span></>} />
         <div className="mt-12"><AudienceTabs /></div>
       </section>
 
       {/* STACK */}
       <section className="relative overflow-hidden bg-ink py-28 text-white">
-        <div className="absolute inset-0 bg-grid opacity-50" />
+        <SceneBg scene="pipeline" shade={0.68} />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading dark eyebrow="The zypl stack" title={<>From synthetic data to a live decision.</>} sub="One standard stack, configured per client — not a bespoke build. Your team works on data mapping and integration; we bring the engines." />
           <div className="mt-16"><StackFlow /></div>
@@ -117,8 +119,9 @@ export default function Home() {
       {/* LUCID TEASER */}
       <section className="px-4 sm:px-6">
         <Reveal>
-          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#24595b] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
-            <div className="absolute inset-0 bg-grid opacity-30" />
+          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
+            <SceneBg scene="cube" shade={0.4} pinned={false} />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#05090a]/90 via-[#05090a]/50 to-transparent" />
             <div className="relative">
               <Eyebrow dark>How Lucid works</Eyebrow>
               <h2 className="font-display mt-5 text-4xl font-bold leading-[1.02] sm:text-6xl">Pick an engine. Watch a model appear.</h2>

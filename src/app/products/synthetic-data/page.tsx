@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Zap, Sparkles, Globe2, AlertTriangle, CloudLightning, Lock, Scale } from "lucide-react";
 import SyntheticScatter from "@/components/SyntheticScatter";
 import { Button, CTABand, Counter, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
+import SceneBg from "@/components/SceneBg";
 
 export const metadata: Metadata = { title: "zGAN & zEDGE — synthetic data engines", description: "Patented synthetic data engines that teach credit, fraud and collections models the rare events their history barely contains." };
 
@@ -22,12 +23,13 @@ const faq = [
 export default function SyntheticPage() {
   return (
     <>
-      <PageHero eyebrow="zGAN & zEDGE · synthetic data" title="Teach your models the futures your data never saw." sub="Our patented engines generate realistic synthetic borrowers — especially the rare ones that matter most. Built into Lucid, usable without a single line of code.">
+      <PageHero scene="wave" eyebrow="zGAN & zEDGE · synthetic data" title="Teach your models the futures your data never saw." sub="Our patented engines generate realistic synthetic borrowers — especially the rare ones that matter most. Built into Lucid, usable without a single line of code.">
         <Reveal delay={0.5}><div className="mt-10"><Button href="#compare" variant="light">Compare the engines</Button></div></Reveal>
       </PageHero>
 
-      <section className="bg-ink pb-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <section className="relative overflow-hidden bg-ink pb-28 pt-4">
+        <SceneBg scene="dist" shade={0.7} />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <Reveal><SyntheticScatter /></Reveal>
         </div>
       </section>
