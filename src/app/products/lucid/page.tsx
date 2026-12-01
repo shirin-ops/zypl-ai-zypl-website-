@@ -45,7 +45,6 @@ export default function LucidPage() {
 
       {/* HOW IT WORKS — animated explainer */}
       <section id="how" className="relative scroll-mt-20 overflow-hidden bg-[#05090a] py-20">
-        <SceneBg scene="grid" shade={0.82} />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <div className="mb-8 max-w-2xl text-white">
             <Reveal><Eyebrow dark>How Lucid works</Eyebrow></Reveal>
