@@ -147,7 +147,7 @@ export default function Home() {
       <section className="bg-paper py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <SectionHeading eyebrow="For tech & risk teams" title="The answers your CRO and CTO will ask for." sub="Marketing gets you in the room. These get you through model-risk review." />
+            <SectionHeading eyebrow="Security & compliance" title="Built to pass your model-risk review." sub="Straight answers on deployment, data security and compliance — for your risk, IT and security teams." />
             <Reveal delay={0.1}>
               <div className="mt-8 flex flex-wrap gap-2">
                 {["ISO/IEC 27001:2022", "On-prem", "REST API", "SHAP", "IFRS 9", "OOT validation", "Audit log"].map((t) => (
