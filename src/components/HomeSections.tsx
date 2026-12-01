@@ -37,7 +37,7 @@ export function AudienceTabs() {
       <div className="flex flex-wrap gap-2">
         {audiences.map((x, i) => (
           <button key={x.key} onClick={() => setA(i)} className={`relative flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${a === i ? "text-white" : "bg-paper hover:bg-line"}`}>
-            {a === i && <motion.span layoutId="aud" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+            {a === i && <motion.span layoutId="aud" className="pill-on absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
             <x.icon className="relative h-4 w-4" />
             <span className="relative">{x.label}</span>
           </button>

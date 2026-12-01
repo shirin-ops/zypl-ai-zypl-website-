@@ -3,7 +3,7 @@ import Logo from "./Logo";
 import { RND_LABS_URL } from "@/lib/links";
 
 const cols = [
-  { title: "Products", links: [["Lucid", "/products/lucid"], ["zypl.admin", "/products/zadmin"], ["zGAN & zEDGE", "/products/synthetic-data"], ["Try the Lucid demo", "/products/lucid#demo"]] },
+  { title: "Products", links: [["Lucid", "/products/lucid"], ["zypl.admin", "/products/zadmin"], ["zGAN & zEDGE", "/products/synthetic-data"], ["How Lucid works", "/products/lucid#how"]] },
   { title: "Company", links: [["About us", "/about"], ["Careers", "/careers"], ["News", "/news"], ["R&D Labs", RND_LABS_URL], ["Contact", "/contact"]] },
 ];
 

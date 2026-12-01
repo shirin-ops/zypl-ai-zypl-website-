@@ -99,7 +99,7 @@ export default function SyntheticPage() {
           ))}
         </div>
         <Reveal delay={0.1}>
-          <div className="mt-6 flex gap-4 rounded-3xl border border-[#ffc857]/50 bg-[#fff8e6] p-6 sm:p-8">
+          <div className="mt-6 flex gap-4 rounded-3xl border border-[#ffc857]/50 honest-box bg-[#fff8e6] p-6 sm:p-8">
             <AlertTriangle className="h-6 w-6 shrink-0 text-[#b7791f]" />
             <div>
               <p className="font-display text-xl font-bold">Our honest take.</p>
@@ -116,7 +116,7 @@ export default function SyntheticPage() {
           <Reveal delay={0.1}>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Button href="https://arxiv.org/abs/2410.20808" variant="dark">Read the zGAN paper</Button>
-              <Button href="/products/lucid#demo" variant="ghost">Try them in Lucid</Button>
+              <Button href="/products/lucid#how" variant="ghost">Try them in Lucid</Button>
             </div>
           </Reveal>
         </div>

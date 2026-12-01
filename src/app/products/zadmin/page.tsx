@@ -41,7 +41,7 @@ export default function ZAdminPage() {
 
       <section id="simulator" className="scroll-mt-20 bg-paper py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading center eyebrow="Interactive" title="Be the credit committee." sub="Move the sliders and watch the score, the decision and the reasons change in real time — exactly as your loan officers will see them." />
+          <SectionHeading center eyebrow="Try it yourself" title="Be the credit committee." sub="Move the sliders and watch the score, the decision and the reasons change in real time — exactly as your loan officers will see them." />
           <Reveal delay={0.15} className="mt-12"><DecisionSimulator /></Reveal>
           <p className="mt-4 text-center text-xs text-muted">Illustrative model for demonstration only.</p>
         </div>

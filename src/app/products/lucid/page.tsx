@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Upload, ScanSearch, Wand2, Sparkles, BrainCircuit, Rocket, LineChart, Layers, Lock, Timer } from "lucide-react";
-import LucidDemo from "@/components/LucidDemo";
 import AgentChat from "@/components/AgentChat";
 import LucidHowItWorks from "@/components/LucidHowItWorks";
 import { Button, CTABand, Eyebrow, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
@@ -42,7 +41,7 @@ export default function LucidPage() {
       <PageHero eyebrow="Lucid · no-code AutoML" title="Your scoring team, in one platform." sub="Lucid turns bank data into deployed, explainable models — with synthetic data from zGAN or zEDGE built in. No code. No months-long projects.">
         <Reveal delay={0.5}>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="#demo" variant="light">Try the live demo</Button>
+            <Button href="#how" variant="light">See how it works</Button>
             <Button href="/contact" variant="ghostDark">Book a walkthrough</Button>
           </div>
         </Reveal>
@@ -65,18 +64,6 @@ export default function LucidPage() {
             <Reveal delay={0.2}><p className="mt-3 text-base text-white/60">zGAN and zEDGE don’t work together — you choose one to enrich your data, and Lucid turns the result into a working scoring model.</p></Reveal>
           </div>
           <Reveal delay={0.15}><LucidHowItWorks /></Reveal>
-        </div>
-      </section>
-
-      {/* DEMO */}
-      <section id="demo" className="scroll-mt-20 bg-ink pb-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-10 text-center text-white">
-            <Reveal><Eyebrow dark>Live demo</Eyebrow></Reveal>
-            <Reveal delay={0.1}><h2 className="font-display mx-auto mt-4 max-w-3xl text-4xl font-bold leading-[1.02] sm:text-6xl">From bank data to a model in five steps.</h2></Reveal>
-            <Reveal delay={0.2}><p className="mx-auto mt-4 max-w-xl text-lg text-white/60">Choose a portfolio, pick zGAN or zEDGE, and watch Lucid build your challenger model.</p></Reveal>
-          </div>
-          <Reveal delay={0.2}><LucidDemo /></Reveal>
         </div>
       </section>
 

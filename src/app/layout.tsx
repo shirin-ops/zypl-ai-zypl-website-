@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
+import { PrefsProvider } from "@/components/Prefs";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" });
 const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display" });
@@ -17,13 +18,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('zypl-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`,
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${display.variable} ${mono.variable}`}>
-        <MotionProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
-        </MotionProvider>
+        <PrefsProvider>
+          <MotionProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </MotionProvider>
+        </PrefsProvider>
       </body>
     </html>
   );

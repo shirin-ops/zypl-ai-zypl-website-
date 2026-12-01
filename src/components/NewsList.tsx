@@ -16,7 +16,7 @@ export default function NewsList() {
       <div className="flex flex-wrap gap-2">
         {cats.map((c) => (
           <button key={c} onClick={() => setCat(c)} className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition ${cat === c ? "text-white" : "bg-paper hover:bg-line"}`}>
-            {cat === c && <motion.span layoutId="nc" className="absolute inset-0 rounded-full bg-ink" />}
+            {cat === c && <motion.span layoutId="nc" className="pill-on absolute inset-0 rounded-full bg-ink" />}
             <span className="relative">{c}</span>
           </button>
         ))}

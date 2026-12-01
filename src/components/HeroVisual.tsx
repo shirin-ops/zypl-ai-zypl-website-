@@ -53,7 +53,7 @@ export default function HeroVisual() {
         initial={{ opacity: 0, y: 30, rotate: -4 }}
         animate={{ opacity: 1, y: 0, rotate: -4 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute -left-4 top-6 w-56 animate-float rounded-2xl bg-white p-4 text-ink shadow-2xl sm:-left-10"
+        className="keep-light absolute -left-4 top-6 w-56 animate-float rounded-2xl bg-white p-4 text-ink shadow-2xl sm:-left-10"
       >
         <p className="text-[11px] font-semibold uppercase tracking-widest text-muted">Application #48213</p>
         <div className="mt-2 flex items-end justify-between">

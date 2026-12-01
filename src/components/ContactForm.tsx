@@ -20,7 +20,7 @@ export default function ContactForm() {
       <p className="font-semibold">I’m interested in</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {interests.map((x) => (
-          <motion.button whileTap={{ scale: 0.95 }} type="button" key={x} onClick={() => toggle(x)} className={`rounded-full px-4 py-2 text-sm font-semibold transition ${sel.includes(x) ? "bg-ink text-white" : "bg-paper hover:bg-line"}`}>{x}</motion.button>
+          <motion.button whileTap={{ scale: 0.95 }} type="button" key={x} onClick={() => toggle(x)} className={`rounded-full px-4 py-2 text-sm font-semibold transition ${sel.includes(x) ? "pill-on bg-ink text-white" : "bg-paper hover:bg-line"}`}>{x}</motion.button>
         ))}
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

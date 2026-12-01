@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, Workflow, LayoutDashboard, Sparkles, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
 import { RND_LABS_URL } from "@/lib/links";
+import { PrefsToggles, usePrefs } from "./Prefs";
 
 const products = [
   { href: "/products/lucid", name: "Lucid", desc: "No-code AutoML: from bank data to a deployed model", icon: Workflow, tag: "Build" },
@@ -17,6 +18,7 @@ const links = [
   { href: "/careers", label: "Careers" },
   { href: "/news", label: "News" },
   { href: RND_LABS_URL, label: "R&D Labs" },
+  { href: "/contact", label: "Contact us" },
 ];
 
 export default function Header() {
@@ -33,17 +35,18 @@ export default function Header() {
   }, []);
   useEffect(() => { setOpen(false); setMobile(false); }, [pathname]);
   const lightHero = ["/news", "/contact"].includes(pathname);
-  const onDark = !scrolled && !mobile && !lightHero;
+  const { theme } = usePrefs();
+  const onDark = theme === "dark" || (!scrolled && !mobile && !lightHero);
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || mobile ? "bg-white/80 backdrop-blur-xl border-b border-line" : "bg-transparent"} ${onDark ? "text-white" : "text-ink"}`}>
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="zypl.ai home"><Logo light={onDark} /></Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-0.5 lg:flex">
           <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
             <button
-              className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition ${onDark ? "hover:bg-white/10" : "hover:bg-ink/5"} ${pathname.startsWith("/products") ? (onDark ? "text-lime" : "text-brand") : ""}`}
+              className={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition xl:px-4 ${onDark ? "hover:bg-white/10" : "hover:bg-ink/5"} ${pathname.startsWith("/products") ? (onDark ? "text-lime" : "text-brand") : ""}`}
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
             >
@@ -72,12 +75,12 @@ export default function Header() {
                         </Link>
                       ))}
                     </div>
-                    <Link href="/products/lucid#demo" className="relative flex flex-col justify-end overflow-hidden bg-ink p-5 text-white">
+                    <Link href="/products/lucid#how" className="relative flex flex-col justify-end overflow-hidden bg-ink p-5 text-white">
                       <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand blur-3xl opacity-70" />
                       <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-brand-2 blur-3xl opacity-50" />
-                      <span className="relative text-xs uppercase tracking-widest text-white/60">Interactive</span>
-                      <span className="relative mt-1 font-display text-lg font-semibold leading-tight">Build a scoring model in 60 seconds</span>
-                      <span className="relative mt-3 inline-flex items-center gap-1 text-sm text-lime">Try the demo <ArrowUpRight className="h-4 w-4" /></span>
+                      <span className="relative text-xs uppercase tracking-widest text-white/60">Animated</span>
+                      <span className="relative mt-1 font-display text-lg font-semibold leading-tight">See how Lucid builds a scoring model</span>
+                      <span className="relative mt-3 inline-flex items-center gap-1 text-sm text-lime">Watch it work <ArrowUpRight className="h-4 w-4" /></span>
                     </Link>
                   </div>
                 </motion.div>
@@ -85,14 +88,15 @@ export default function Header() {
             </AnimatePresence>
           </div>
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className={`rounded-full px-4 py-2 text-sm font-medium transition ${onDark ? "hover:bg-white/10" : "hover:bg-ink/5"} ${pathname.startsWith(l.href) ? (onDark ? "text-lime" : "text-brand") : ""}`}>
+            <Link key={l.href} href={l.href} className={`rounded-full px-3 py-2 text-sm font-medium transition xl:px-4 ${onDark ? "hover:bg-white/10" : "hover:bg-ink/5"} ${pathname.startsWith(l.href) ? (onDark ? "text-lime" : "text-brand") : ""}`}>
               {l.label}
             </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition sm:inline-flex ${onDark ? "bg-white text-ink hover:bg-lime" : "bg-ink text-white hover:bg-brand"}`}>
+          <PrefsToggles onDark={onDark} />
+          <Link href="/contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition xl:inline-flex ${onDark ? "bg-white text-ink hover:bg-lime" : "bg-ink text-white hover:bg-brand"}`}>
             Book a demo
           </Link>
           <button className={`grid h-10 w-10 place-items-center rounded-full lg:hidden ${onDark ? "hover:bg-white/10" : "hover:bg-ink/5"}`} onClick={() => setMobile((v) => !v)} aria-label="Menu">
@@ -116,7 +120,7 @@ export default function Header() {
               {links.map((l) => (
                 <Link key={l.href} href={l.href} className="block rounded-2xl p-3 font-semibold hover:bg-paper">{l.label}</Link>
               ))}
-              <Link href="/contact" className="mt-3 block rounded-full bg-ink py-3 text-center font-semibold text-white">Book a demo</Link>
+              <Link href="/contact" className="btn-dark mt-3 block rounded-full bg-ink py-3 text-center font-semibold text-white">Book a demo</Link>
             </div>
           </motion.div>
         )}

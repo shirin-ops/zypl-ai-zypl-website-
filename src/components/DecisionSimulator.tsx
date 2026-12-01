@@ -2,9 +2,11 @@
 import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { CheckCircle2, XCircle, HelpCircle, FileDown } from "lucide-react";
+import { usePrefs } from "./Prefs";
 
 const base = -3.1;
 export default function DecisionSimulator() {
+  const { t } = usePrefs();
   const [income, setIncome] = useState(1400);
   const [dti, setDti] = useState(30);
   const [hist, setHist] = useState(18);
@@ -38,7 +40,7 @@ export default function DecisionSimulator() {
   const sliders = [
     { k: "Monthly income", v: income, set: setIncome, min: 200, max: 6000, step: 50, f: (x: number) => `$${x.toLocaleString()}` },
     { k: "Debt-to-income", v: dti, set: setDti, min: 0, max: 80, step: 1, f: (x: number) => `${x}%` },
-    { k: "Credit history", v: hist, set: setHist, min: 0, max: 120, step: 1, f: (x: number) => `${x} mo` },
+    { k: "Credit history", v: hist, set: setHist, min: 0, max: 120, step: 1, f: (x: number) => `${x} ${t("mo")}` },
     { k: "Age", v: age, set: setAge, min: 18, max: 70, step: 1, f: (x: number) => `${x}` },
     { k: "Past delinquencies", v: late, set: setLate, min: 0, max: 3, step: 1, f: (x: number) => `${x}` },
   ];
@@ -85,7 +87,7 @@ export default function DecisionSimulator() {
             const w = (Math.abs(x.v) / maxAbs) * 50;
             const risk = x.v > 0;
             return (
-              <div key={x.k} className="grid grid-cols-[130px_1fr] items-center gap-3 text-sm">
+              <div key={x.k} className="grid grid-cols-[170px_1fr] items-center gap-3 text-sm">
                 <span className="truncate text-muted">{x.k}</span>
                 <div className="relative h-6">
                   <span className="absolute left-1/2 top-0 h-full w-px bg-line" />
@@ -98,7 +100,7 @@ export default function DecisionSimulator() {
               </div>
             );
           })}
-          <div className="flex justify-between pl-[142px] text-[11px] text-muted"><span>← lowers risk</span><span>raises risk →</span></div>
+          <div className="flex justify-between pl-[182px] text-[11px] text-muted"><span>← lowers risk</span><span>raises risk →</span></div>
         </div>
 
         <div className="mt-6 rounded-2xl bg-paper p-4 text-sm">

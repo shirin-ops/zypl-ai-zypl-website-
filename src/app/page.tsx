@@ -36,9 +36,9 @@ export default function Home() {
             <Reveal delay={0.65}>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Button href="/contact" variant="light">Book a demo</Button>
-                <Link href="/products/lucid#demo" className="group inline-flex items-center gap-3 rounded-full px-4 py-3.5 text-sm font-semibold text-white">
+                <Link href="/products/lucid#how" className="group inline-flex items-center gap-3 rounded-full px-4 py-3.5 text-sm font-semibold text-white">
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition group-hover:bg-lime group-hover:text-ink"><Play className="h-4 w-4" /></span>
-                  Build a model in 60 seconds
+                  See how Lucid works
                 </Link>
               </div>
             </Reveal>
@@ -116,10 +116,10 @@ export default function Home() {
           <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#4136d9] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
             <div className="absolute inset-0 bg-grid opacity-30" />
             <div className="relative">
-              <Eyebrow dark>Interactive demo</Eyebrow>
-              <h2 className="font-display mt-5 text-4xl font-bold leading-[1.02] sm:text-6xl">Pick a dataset. Pick an engine. Watch a model appear.</h2>
-              <p className="mt-5 max-w-md text-lg text-white/75">Choose bank data, enrich it with zGAN or zEDGE, and see Lucid train, validate and deploy — no code, no waiting.</p>
-              <div className="mt-8"><Button href="/products/lucid#demo" variant="light">Try it now</Button></div>
+              <Eyebrow dark>How Lucid works</Eyebrow>
+              <h2 className="font-display mt-5 text-4xl font-bold leading-[1.02] sm:text-6xl">Pick an engine. Watch a model appear.</h2>
+              <p className="mt-5 max-w-md text-lg text-white/75">Start from your bank data, enrich it with zGAN or zEDGE, and let Lucid train, validate and deploy the model — no code, no waiting.</p>
+              <div className="mt-8"><Button href="/products/lucid#how" variant="light">See how it works</Button></div>
             </div>
             <div className="relative mt-10 grid grid-cols-2 gap-3 lg:mt-0">
               {["Upload bank data", "Choose zGAN or zEDGE", "Train & validate", "Deploy via API"].map((s, i) => (

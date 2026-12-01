@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion, useInView, animate, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
+import { usePrefs } from "./Prefs";
 
 export function Reveal({ children, delay = 0, className = "", y = 24 }: { children: React.ReactNode; delay?: number; className?: string; y?: number }) {
   return (
@@ -19,7 +20,8 @@ export function Reveal({ children, delay = 0, className = "", y = 24 }: { childr
 }
 
 export function WordReveal({ text, className = "" }: { text: string; className?: string }) {
-  const words = text.split(" ");
+  const { t } = usePrefs();
+  const words = t(text).split(" ");
   return (
     <span className={className}>
       {words.map((w, i) => (
@@ -38,13 +40,16 @@ export function WordReveal({ text, className = "" }: { text: string; className?:
   );
 }
 
-export function Counter({ to, prefix = "", suffix = "", decimals = 0 }: { to: number; prefix?: string; suffix?: string; decimals?: number }) {
+export function Counter({ to, prefix = "", suffix: rawSuffix = "", decimals = 0 }: { to: number; prefix?: string; suffix?: string; decimals?: number }) {
+  const { t } = usePrefs();
+  const tr = t(rawSuffix);
+  const suffix = tr !== rawSuffix && /^\s/.test(rawSuffix) ? " " + tr : tr;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const mv = useMotionValue(0);
   const txt = useTransform(mv, (v) => prefix + v.toFixed(decimals) + suffix);
   const [val, setVal] = useState(prefix + (0).toFixed(decimals) + suffix);
-  useEffect(() => txt.on("change", setVal), [txt]);
+  useEffect(() => { setVal(prefix + mv.get().toFixed(decimals) + suffix); return txt.on("change", setVal); }, [txt, mv, prefix, suffix, decimals]);
   useEffect(() => {
     if (inView) animate(mv, to, { duration: 1.8, ease: [0.22, 1, 0.36, 1] });
   }, [inView, mv, to]);
@@ -72,10 +77,10 @@ export function SectionHeading({ eyebrow, title, sub, dark = false, center = fal
 
 export function Button({ href, children, variant = "dark", className = "" }: { href: string; children: React.ReactNode; variant?: "dark" | "light" | "brand" | "ghost" | "ghostDark"; className?: string }) {
   const styles = {
-    dark: "bg-ink text-white hover:bg-brand",
-    light: "bg-white text-ink hover:bg-lime",
+    dark: "btn-dark bg-ink text-white hover:bg-brand",
+    light: "keep-light bg-white text-ink hover:bg-lime",
     brand: "bg-brand text-white hover:bg-ink",
-    ghost: "border border-ink/15 text-ink hover:border-ink",
+    ghost: "btn-ghost border border-ink/15 text-ink hover:border-ink",
     ghostDark: "border border-white/20 text-white hover:border-white",
   }[variant];
   return (
@@ -132,7 +137,7 @@ export function CTABand({ title = "See what your data hasn’t seen yet.", sub =
             <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">{sub}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Button href="/contact" variant="light">Book a demo</Button>
-              <Button href="/products/lucid#demo" variant="ghostDark">Try Lucid live</Button>
+              <Button href="/products/lucid#how" variant="ghostDark">See how Lucid works</Button>
             </div>
           </div>
         </div>
