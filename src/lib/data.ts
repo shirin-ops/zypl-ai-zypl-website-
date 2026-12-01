@@ -17,15 +17,15 @@ export const news = [
 ];
 
 export const team = [
-  { name: "Azizjon Azimi", role: "Founder & CEO", bio: "Stanford Knight-Hennessy Scholar, Forbes 30 Under 30 Asia. Harvard Kennedy School, NYU, United Nations.", initials: "AA" },
-  { name: "Shuhrat Khalilbekov", role: "VP Product", bio: "Former Head of AI with 7 years in ML. EY, Oliver Wyman, LSE, HSE.", initials: "SK" },
-  { name: "Mihir Modi", role: "VP Strategy", bio: "Former Strategy Manager at EY-Parthenon. London Business School, NYU Stern.", initials: "MM" },
-  { name: "Sergey Shulgin", role: "Head of R&D", bio: "Leads applied research behind zGAN, zEDGE and the next generation of synthetic data engines.", initials: "SS" },
+  { name: "Azizjon Azimi", photo: "/team/azizjon-azimi.jpg", role: "Founder & CEO", bio: "Stanford Knight-Hennessy Scholar, Forbes 30 Under 30 Asia. Harvard Kennedy School, NYU, United Nations.", initials: "AA" },
+  { name: "Shuhrat Khalilbekov", photo: "/team/shuhrat-khalilbekov.jpg", role: "VP Product", bio: "Former Head of AI with 7 years in ML. EY, Oliver Wyman, LSE, HSE.", initials: "SK" },
+  { name: "Mihir Modi", photo: "/team/mihir-modi.jpg", role: "VP Strategy", bio: "Former Strategy Manager at EY-Parthenon. London Business School, NYU Stern.", initials: "MM" },
+  { name: "Sergey Shulgin", photo: "/team/sergey-shulgin.jpg", role: "Head of R&D", bio: "Leads applied research behind zGAN, zEDGE and the next generation of synthetic data engines.", initials: "SS" },
 ];
 
 export const board = [
-  { name: "David Halpert", role: "Chairman of the Board", bio: "Founder and CIO of Prince Street Capital. 30+ years investing in emerging and frontier markets.", initials: "DH" },
-  { name: "Giovanni Everduin", role: "Director of the Board", bio: "Chief Strategy & Innovation Officer and Head of Ventures at Commercial Bank International (UAE).", initials: "GE" },
+  { name: "David Halpert", photo: "/team/david-halpert.jpg", role: "Chairman of the Board", bio: "Founder and CIO of Prince Street Capital. 30+ years investing in emerging and frontier markets.", initials: "DH" },
+  { name: "Giovanni Everduin", photo: "/team/giovanni-everduin.jpg", role: "Director of the Board", bio: "Chief Strategy & Innovation Officer and Head of Ventures at Commercial Bank International (UAE).", initials: "GE" },
 ];
 
 export const partners = [

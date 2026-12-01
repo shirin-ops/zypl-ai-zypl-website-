@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Award, MapPin } from "lucide-react";
 import { CTABand, Counter, PageHero, Reveal, SectionHeading } from "@/components/ui";
 import { board, team } from "@/lib/data";
@@ -15,13 +16,22 @@ const awards = [
   "ISO/IEC 27001:2022 certified",
 ];
 
-function Person({ p, dark = false }: { p: { name: string; role: string; bio: string; initials: string }; dark?: boolean }) {
+function Person({ p, dark = false }: { p: { name: string; role: string; bio: string; initials: string; photo?: string }; dark?: boolean }) {
   return (
-    <div className={`group h-full rounded-3xl p-6 transition ${dark ? "bg-white/[0.04] hover:bg-white/[0.08]" : "bg-paper hover:bg-ink hover:text-white"}`}>
-      <span className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-2 font-display text-xl font-bold text-white transition group-hover:scale-105">{p.initials}</span>
-      <p className="mt-6 font-display text-xl font-bold">{p.name}</p>
+    <div className={`group h-full overflow-hidden rounded-3xl transition ${dark ? "bg-white/[0.04] hover:bg-white/[0.08]" : "bg-paper hover:bg-ink hover:text-white"}`}>
+      <div className="relative aspect-[4/5] overflow-hidden bg-line">
+        {p.photo ? (
+          <Image src={p.photo} alt={p.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+        ) : (
+          <span className="grid h-full place-items-center bg-gradient-to-br from-brand to-brand-2 font-display text-4xl font-bold text-white">{p.initials}</span>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-brand/40 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+      </div>
+      <div className="p-6">
+      <p className="font-display text-xl font-bold">{p.name}</p>
       <p className={`text-sm font-semibold ${dark ? "text-lime" : "text-brand group-hover:text-lime"}`}>{p.role}</p>
       <p className={`mt-3 text-sm ${dark ? "text-white/60" : "text-muted group-hover:text-white/60"}`}>{p.bio}</p>
+      </div>
     </div>
   );
 }
