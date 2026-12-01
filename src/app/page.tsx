@@ -1,0 +1,183 @@
+import Link from "next/link";
+import { ArrowRight, Play } from "lucide-react";
+import HeroVisual from "@/components/HeroVisual";
+import { AudienceTabs, StackFlow, UseCases, PocTimeline } from "@/components/HomeSections";
+import { Button, CTABand, Counter, Eyebrow, FAQ, Marquee, Reveal, SectionHeading, WordReveal } from "@/components/ui";
+import { news, partners, stats } from "@/lib/data";
+
+const techFaq = [
+  { q: "Can it run on-premise?", a: "Yes. Lucid and zypl.admin ship as containers and run fully inside your infrastructure or private cloud. Nothing leaves your perimeter; no GPU is required for scoring." },
+  { q: "Does synthetic data ever touch live decisions?", a: "No. Synthetic data only enriches the training sample. Production decisions are made on real applicant data, with SHAP explanations and a plain-language reason for every decision." },
+  { q: "How does it integrate with our stack?", a: "Every deployed model gets a REST endpoint with a request validator. Data comes in via file upload (.csv, .xlsx, .parquet) or a direct database connector. zypl.admin plugs into your loan-origination flow over API." },
+  { q: "How do you handle model risk and compliance?", a: "No model goes live without zypl validation, your model-risk validation, human approval and 8+ weeks of shadow scoring. zypl is ISO/IEC 27001:2022 certified, with SOC 2 Type II under way." },
+];
+
+export default function Home() {
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-ink pt-32 pb-24 text-white sm:pt-40">
+        <div className="absolute inset-0 bg-grid" style={{ maskImage: "radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%)" }} />
+        <div className="absolute -top-40 left-1/4 h-[32rem] w-[32rem] rounded-full bg-brand/50 blur-[140px]" />
+        <div className="absolute right-0 top-40 h-80 w-80 rounded-full bg-brand-2/30 blur-[120px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <Reveal><Eyebrow dark>Synthetic AI for financial decisions</Eyebrow></Reveal>
+            <h1 className="font-display mt-6 text-5xl font-bold leading-[0.95] sm:text-7xl xl:text-[5.5rem]">
+              <WordReveal text="Decide on the future," />
+              <br />
+              <span className="text-gradient"><WordReveal text="not just the past." /></span>
+            </h1>
+            <Reveal delay={0.5}>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
+                Every model learns from history. Ours also learns from the futures your data has never seen — so banks, lenders and governments approve more people with less risk.
+              </p>
+            </Reveal>
+            <Reveal delay={0.65}>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button href="/contact" variant="light">Book a demo</Button>
+                <Link href="/products/lucid#demo" className="group inline-flex items-center gap-3 rounded-full px-4 py-3.5 text-sm font-semibold text-white">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition group-hover:bg-lime group-hover:text-ink"><Play className="h-4 w-4" /></span>
+                  Build a model in 60 seconds
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+          <HeroVisual />
+        </div>
+
+        {/* stats */}
+        <div className="relative mx-auto mt-24 grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 px-0 sm:mx-6 lg:mx-auto lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="bg-ink p-6 sm:p-8">
+              <p className="font-display text-4xl font-bold sm:text-5xl"><Counter to={s.to} prefix={s.prefix} suffix={s.suffix} /></p>
+              <p className="mt-2 text-sm text-white/55">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* LOGOS */}
+      <section className="border-b border-line py-10">
+        <p className="mb-6 text-center text-xs font-semibold uppercase tracking-widest text-muted">Backed, recognised and partnered with</p>
+        <Marquee items={partners} />
+      </section>
+
+      {/* PROBLEM — big statement */}
+      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
+        <Reveal>
+          <p className="font-display max-w-5xl text-3xl font-bold leading-[1.15] sm:text-5xl">
+            Every model needs history. <span className="text-muted">But the borrowers who need credit most — new, thin-file, in emerging markets — have the least of it. And when a black swan hits, history stops being a guide.</span>
+          </p>
+        </Reveal>
+        <div className="mt-16 grid gap-4 md:grid-cols-3">
+          {[
+            ["26M", "customer histories a leading neobank needed to train its foundation model"],
+            ["~$1T", "of unexpected bank provisions triggered by COVID-19 alone"],
+            ["$5.2T", "of unmet SME financing demand every year"],
+          ].map(([v, l], i) => (
+            <Reveal key={v} delay={i * 0.1}>
+              <div className="rounded-3xl border border-line p-8">
+                <p className="font-display text-5xl font-bold text-coral">{v}</p>
+                <p className="mt-3 text-muted">{l}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* AUDIENCES */}
+      <section className="mx-auto max-w-7xl px-4 pb-28 sm:px-6">
+        <SectionHeading eyebrow="Who it’s for" title={<>One stack. <span className="text-brand">Three kinds of impact.</span></>} />
+        <div className="mt-12"><AudienceTabs /></div>
+      </section>
+
+      {/* STACK */}
+      <section className="relative overflow-hidden bg-ink py-28 text-white">
+        <div className="absolute inset-0 bg-grid opacity-50" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHeading dark eyebrow="The zypl stack" title={<>From synthetic data to a live decision.</>} sub="One standard stack, configured per client — not a bespoke build. Your team works on data mapping and integration; we bring the engines." />
+          <div className="mt-16"><StackFlow /></div>
+        </div>
+      </section>
+
+      {/* USE CASES */}
+      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading eyebrow="Use cases" title={<>Built for the moments <br className="hidden sm:block" />that move your P&amp;L.</>} />
+          <Reveal><Button href="/products/lucid" variant="ghost">Explore Lucid</Button></Reveal>
+        </div>
+        <div className="mt-12"><UseCases /></div>
+      </section>
+
+      {/* LUCID TEASER */}
+      <section className="px-4 sm:px-6">
+        <Reveal>
+          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#4136d9] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
+            <div className="absolute inset-0 bg-grid opacity-30" />
+            <div className="relative">
+              <Eyebrow dark>Interactive demo</Eyebrow>
+              <h2 className="font-display mt-5 text-4xl font-bold leading-[1.02] sm:text-6xl">Pick a dataset. Pick an engine. Watch a model appear.</h2>
+              <p className="mt-5 max-w-md text-lg text-white/75">Choose bank data, enrich it with zGAN or zEDGE, and see Lucid train, validate and deploy — no code, no waiting.</p>
+              <div className="mt-8"><Button href="/products/lucid#demo" variant="light">Try it now</Button></div>
+            </div>
+            <div className="relative mt-10 grid grid-cols-2 gap-3 lg:mt-0">
+              {["Upload bank data", "Choose zGAN or zEDGE", "Train & validate", "Deploy via API"].map((s, i) => (
+                <div key={s} className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur">
+                  <span className="font-display text-3xl font-bold text-lime">0{i + 1}</span>
+                  <p className="mt-6 font-semibold">{s}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* HOW WE START */}
+      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
+        <SectionHeading eyebrow="How we start" title={<>Four weeks to proof. <span className="text-muted">On your data.</span></>} sub="80% of our proofs of concept hit their target, and 90% of live contracts stay with us." />
+        <div className="mt-12"><PocTimeline /></div>
+      </section>
+
+      {/* FOR TECH TEAMS */}
+      <section className="bg-paper py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <SectionHeading eyebrow="For tech & risk teams" title="The answers your CRO and CTO will ask for." sub="Marketing gets you in the room. These get you through model-risk review." />
+            <Reveal delay={0.1}>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {["ISO/IEC 27001:2022", "On-prem", "REST API", "SHAP", "IFRS 9", "OOT validation", "Audit log"].map((t) => (
+                  <span key={t} className="rounded-full border border-line bg-white px-3 py-1.5 font-mono text-xs">{t}</span>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1}><FAQ items={techFaq} /></Reveal>
+        </div>
+      </section>
+
+      {/* NEWS */}
+      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading eyebrow="Newsroom" title="What’s new at zypl." />
+          <Reveal><Link href="/news" className="group inline-flex items-center gap-2 font-semibold">All news <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></Link></Reveal>
+        </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {news.slice(0, 3).map((n, i) => (
+            <Reveal key={n.title} delay={i * 0.08}>
+              <Link href="/news" className="group flex h-full flex-col rounded-3xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="rounded-full bg-brand/10 px-2.5 py-1 font-semibold text-brand">{n.cat}</span>
+                  <span className="text-muted">{new Date(n.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+                </div>
+                <p className="mt-6 font-display text-xl font-bold leading-snug group-hover:text-brand">{n.title}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <CTABand />
+    </>
+  );
+}
