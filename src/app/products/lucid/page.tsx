@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Upload, ScanSearch, Wand2, Sparkles, BrainCircuit, Rocket, LineChart, Layers, Lock, Timer } from "lucide-react";
 import LucidDemo from "@/components/LucidDemo";
 import AgentChat from "@/components/AgentChat";
+import LucidHowItWorks from "@/components/LucidHowItWorks";
 import { Button, CTABand, Eyebrow, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Lucid — no-code AutoML for financial institutions", description: "Upload bank data, enrich it with zGAN or zEDGE synthetic data, train, validate and deploy scoring models without writing code." };
@@ -53,6 +54,19 @@ export default function LucidPage() {
           </div>
         </Reveal>
       </PageHero>
+
+      {/* HOW IT WORKS — animated explainer */}
+      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-ink py-24">
+        <div className="absolute left-1/2 top-1/3 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[#0f6b70]/30 blur-[160px]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-10 max-w-3xl text-white">
+            <Reveal><Eyebrow dark>How Lucid works</Eyebrow></Reveal>
+            <Reveal delay={0.1}><h2 className="font-display mt-4 text-4xl font-bold leading-[1.02] sm:text-6xl">One engine per run. <span style={{ color: "#3fe0e8" }}>Your choice.</span></h2></Reveal>
+            <Reveal delay={0.2}><p className="mt-4 text-lg text-white/60">zGAN and zEDGE don’t work together — you choose one to enrich your data, and Lucid turns the result into a working scoring model.</p></Reveal>
+          </div>
+          <Reveal delay={0.15}><LucidHowItWorks /></Reveal>
+        </div>
+      </section>
 
       {/* DEMO */}
       <section id="demo" className="scroll-mt-20 bg-ink pb-28">
