@@ -50,7 +50,7 @@ export default function SyntheticPage() {
       <section id="compare" className="scroll-mt-20 px-4 sm:px-6">
         <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-2">
           <Reveal>
-            <div className="relative h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-lime via-[#9be7a0] to-brand-2 p-8 text-ink sm:p-12">
+            <div className="relative h-full overflow-hidden rounded-[2rem] bg-gradient-to-br from-lime via-[#6ee7b7] to-brand-2 p-8 text-ink sm:p-12">
               <Zap className="h-10 w-10" />
               <p className="mt-8 font-mono text-sm font-semibold uppercase tracking-widest">First generation · GAN</p>
               <h3 className="font-display mt-2 text-5xl font-bold">zGAN</h3>
@@ -115,7 +115,7 @@ export default function SyntheticPage() {
           <Reveal delay={0.1} className="mt-12"><FAQ items={faq} /></Reveal>
           <Reveal delay={0.1}>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Button href="/research#publications" variant="dark">Read the research</Button>
+              <Button href="https://arxiv.org/abs/2410.20808" variant="dark">Read the zGAN paper</Button>
               <Button href="/products/lucid#demo" variant="ghost">Try them in Lucid</Button>
             </div>
           </Reveal>

@@ -255,7 +255,7 @@ function TrainStep({ ds, engine, synth, onDone }: { ds: DS; engine: Engine; synt
           <svg viewBox="0 0 100 90" className="mt-3 h-44 w-full" preserveAspectRatio="none">
             {[20, 40, 60, 80].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="rgba(255,255,255,.06)" strokeWidth="0.4" />)}
             <motion.path d={curve} fill="none" stroke="url(#tl)" strokeWidth="1.2" initial={{ pathLength: 0 }} animate={{ pathLength: p / 100 }} transition={{ duration: 0.1 }} />
-            <defs><linearGradient id="tl" x1="0" x2="1"><stop offset="0" stopColor="#5b4bff" /><stop offset="1" stopColor="#c6f75e" /></linearGradient></defs>
+            <defs><linearGradient id="tl" x1="0" x2="1"><stop offset="0" stopColor="#5b4bff" /><stop offset="1" stopColor="#10b981" /></linearGradient></defs>
           </svg>
         </div>
         <div className="space-y-2 rounded-2xl bg-black/40 p-5 font-mono text-sm">

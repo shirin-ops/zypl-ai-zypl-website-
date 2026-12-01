@@ -1,17 +1,17 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { RND_LABS_URL } from "@/lib/links";
 
 const cols = [
   { title: "Products", links: [["Lucid", "/products/lucid"], ["zypl.admin", "/products/zadmin"], ["zGAN & zEDGE", "/products/synthetic-data"], ["Try the Lucid demo", "/products/lucid#demo"]] },
-  { title: "Company", links: [["About us", "/about"], ["Careers", "/careers"], ["News", "/news"], ["Contact", "/contact"]] },
-  { title: "Research", links: [["R&D", "/research"], ["Publications", "/research#publications"], ["Roadmap", "/research#roadmap"], ["AI Lab", "https://zehnlab.ai/"]] },
+  { title: "Company", links: [["About us", "/about"], ["Careers", "/careers"], ["News", "/news"], ["R&D Labs", RND_LABS_URL], ["Contact", "/contact"]] },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <Logo light />
             <p className="mt-4 max-w-xs text-sm text-white/60">AI decisioning for banks, lenders and governments — built on synthetic data that prepares models for futures their history never saw.</p>

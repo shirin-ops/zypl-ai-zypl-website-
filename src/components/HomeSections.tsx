@@ -1,6 +1,7 @@
 "use client";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
+import { RND_LABS_URL } from "@/lib/links";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Building2, Landmark, Rocket, Sparkles, Brain, Workflow, LayoutDashboard, ShieldCheck, Coins, Siren, FileSpreadsheet } from "lucide-react";
 
@@ -67,7 +68,7 @@ export function AudienceTabs() {
 
 const stack = [
   { name: "zGAN + zEDGE", role: "Generate", desc: "Synthetic data engines that create realistic rare events — defaults, fraud, crises — your history barely contains.", icon: Sparkles, href: "/products/synthetic-data", color: "from-lime to-brand-2" },
-  { name: "zypl Foundation", role: "Pretrain", desc: "A credit-native foundation model pretrained only on synthetic data. Scores from the very first application.", icon: Brain, href: "/research", color: "from-brand-2 to-brand" },
+  { name: "zypl Foundation", role: "Pretrain", desc: "A credit-native foundation model pretrained only on synthetic data. Scores from the very first application.", icon: Brain, href: RND_LABS_URL, color: "from-brand-2 to-brand" },
   { name: "Lucid", role: "Build", desc: "No-code AutoML with an AI agent: upload data, generate synthetic rows, train, validate and deploy.", icon: Workflow, href: "/products/lucid", color: "from-brand to-[#a855f7]" },
   { name: "zypl.admin", role: "Decide", desc: "Real-time decisioning: thresholds, stop-factors, dashboards, monitoring and audit across the loan lifecycle.", icon: LayoutDashboard, href: "/products/zadmin", color: "from-[#a855f7] to-coral" },
 ];

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, Workflow, LayoutDashboard, Sparkles, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
+import { RND_LABS_URL } from "@/lib/links";
 
 const products = [
   { href: "/products/lucid", name: "Lucid", desc: "No-code AutoML: from bank data to a deployed model", icon: Workflow, tag: "Build" },
@@ -12,10 +13,10 @@ const products = [
   { href: "/products/synthetic-data", name: "zGAN & zEDGE", desc: "Synthetic data engines for rare events", icon: Sparkles, tag: "Generate" },
 ];
 const links = [
-  { href: "/research", label: "R&D" },
   { href: "/about", label: "About us" },
   { href: "/careers", label: "Careers" },
   { href: "/news", label: "News" },
+  { href: RND_LABS_URL, label: "R&D Labs" },
 ];
 
 export default function Header() {
