@@ -118,7 +118,7 @@ export default function ScrollShowcase() {
         {/* panel behind the cards */}
         <motion.div style={{ opacity: panelOpacity, y: panelY }} className="absolute inset-x-3 bottom-0 top-16 rounded-t-[2.5rem] bg-white sm:inset-x-8" />
         <motion.div style={{ opacity: titleOpacity, y: titleY }} className="absolute inset-x-0 top-[13vh] px-4 text-center">
-          <h2 className="font-display text-4xl font-bold leading-[1.02] sm:text-6xl">Your scoring, reimagined.</h2>
+          <h2 className="font-display text-4xl font-bold leading-[1.02] sm:text-6xl">Three products. One stack.</h2>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted sm:text-lg">Generate the rare events your data is missing, build a model without code, and decide in milliseconds — all on one zypl stack.</p>
           <Link href="/products/lucid" className="btn-dark mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand">
             Explore the products <ArrowRight className="h-4 w-4" />
@@ -134,8 +134,8 @@ export default function ScrollShowcase() {
           <DotsBg seed={1} dense={90} />
           <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#6ee7b7]/40 blur-[100px]" />
           <motion.div style={{ opacity: heroText, y: heroY }} className="absolute left-0 top-0 max-w-2xl px-6 pt-28 text-white sm:px-16 sm:pt-36">
-            <h2 className="font-display text-5xl font-bold leading-[0.95] sm:text-8xl">Decisions &amp; beyond</h2>
-            <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">This is credit scoring, redefined. Approve more people with less risk — even when your data has never seen it coming.</p>
+            <h2 className="font-display text-5xl font-bold leading-[0.95] sm:text-8xl">Our products</h2>
+            <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">Three products that work as one: generate the data you’re missing, build the model, and make the decision.</p>
             <Link href="/contact" className="keep-light mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink">Book a demo <ArrowRight className="h-4 w-4" /></Link>
           </motion.div>
           <motion.div style={{ scale: ui }} className="absolute bottom-[6%] left-1/2 origin-bottom -translate-x-1/2">
