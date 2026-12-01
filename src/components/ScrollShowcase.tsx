@@ -24,7 +24,7 @@ function CardUI({ kind }: { kind: "score" | "gen" | "decide" }) {
         <p className="text-[10px] font-semibold uppercase tracking-widest text-muted">Lucid · credit model</p>
         <div className="mt-1 flex items-end justify-between">
           <span className="font-display text-4xl font-bold">742</span>
-          <span className="mb-1 flex items-center gap-1 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-white"><CheckCircle2 className="h-3 w-3" />Approved</span>
+          <span className="mb-1 flex items-center gap-1 rounded-full bg-lime px-2 py-0.5 text-[11px] font-semibold text-ink"><CheckCircle2 className="h-3 w-3" />Approved</span>
         </div>
         <div className="mt-2 h-1.5 rounded-full bg-[#e8ecef]"><div className="h-full w-[78%] rounded-full bg-gradient-to-r from-brand to-brand-2" /></div>
         <p className="mt-2 text-[11px] text-muted">PD 2.1% · decided in 180 ms</p>
@@ -125,11 +125,11 @@ export default function ScrollShowcase() {
           </Link>
         </motion.div>
 
-        {side(leftX, "gen", "from-[#064e3b] via-[#047857] to-[#10b981]", 3)}
+        {side(leftX, "gen", "from-[#103d40] via-[#24595b] to-[#6aa9ac]", 3)}
         {side(rightX, "decide", "from-[#05090a] via-[#103d40] to-[#3d8587]", 7)}
 
         {/* centre frame (starts full-screen) */}
-        <motion.div style={{ left, top, width, height, borderRadius: radius }} className="absolute z-10 overflow-hidden bg-gradient-to-br from-[#022c22] via-[#047857] to-[#34d399] shadow-2xl">
+        <motion.div style={{ left, top, width, height, borderRadius: radius }} className="absolute z-10 overflow-hidden bg-gradient-to-br from-[#05090a] via-[#24595b] to-[#6aa9ac] shadow-2xl">
           <div className="absolute inset-0 bg-grid opacity-50" />
           <DotsBg seed={1} dense={90} />
           <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#6aa9ac]/40 blur-[100px]" />

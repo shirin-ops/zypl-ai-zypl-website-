@@ -26,7 +26,7 @@ export default function HeroVisual() {
             cx={p.x}
             cy={p.y}
             r={p.rare ? 1.3 : 0.7}
-            fill={p.rare ? "#ff6b5b" : p.syn ? "#10b981" : "rgba(255,255,255,.55)"}
+            fill={p.rare ? "#ff6b5b" : p.syn ? "#6aa9ac" : "rgba(255,255,255,.55)"}
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: [0, 1, p.syn ? 0.4 : 1], scale: 1, cy: [p.y, p.y - 1.5, p.y] }}
             transition={{ delay: 0.6 + p.d * 0.6, duration: 4 + p.d * 2, repeat: Infinity, repeatType: "mirror" }}
@@ -43,7 +43,7 @@ export default function HeroVisual() {
         />
         <defs>
           <linearGradient id="hv" x1="0" x2="1">
-            <stop offset="0" stopColor="#059669" />
+            <stop offset="0" stopColor="#2f7577" />
             <stop offset="1" stopColor="#6aa9ac" />
           </linearGradient>
         </defs>

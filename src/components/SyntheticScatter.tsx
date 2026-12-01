@@ -47,7 +47,7 @@ export default function SyntheticScatter() {
         {bad.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r="1.1" fill="#ff6b5b" />)}
         <AnimatePresence>
           {syn.map((p, i) => (
-            <motion.circle key={mode + i} cx={p.x} cy={p.y} r="0.8" fill="#10b981" initial={{ opacity: 0, r: 0 }} animate={{ opacity: 0.9, r: 0.8 }} exit={{ opacity: 0 }} transition={{ delay: i * 0.02 }} />
+            <motion.circle key={mode + i} cx={p.x} cy={p.y} r="0.8" fill="#6aa9ac" initial={{ opacity: 0, r: 0 }} animate={{ opacity: 0.9, r: 0.8 }} exit={{ opacity: 0 }} transition={{ delay: i * 0.02 }} />
           ))}
         </AnimatePresence>
         <text x="3" y="5" fontSize="2.4" fill="rgba(255,255,255,.4)">model flags as risky ↑</text>

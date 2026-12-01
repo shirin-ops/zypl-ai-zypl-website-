@@ -117,7 +117,7 @@ export default function Home() {
       {/* LUCID TEASER */}
       <section className="px-4 sm:px-6">
         <Reveal>
-          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#047857] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
+          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#24595b] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
             <div className="absolute inset-0 bg-grid opacity-30" />
             <div className="relative">
               <Eyebrow dark>How Lucid works</Eyebrow>

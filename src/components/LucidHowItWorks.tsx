@@ -11,9 +11,9 @@ const SYN: Record<Engine, number[]> = {
   // zEDGE: smoother spread across the whole risky half
   zedge: [0, 0, 0, 0, 1, 2, 2, 3, 3, 3, 3, 3],
 };
-const REALC = "#94a3b8"; // slate — real borrowers
-const MAG = "#10b981";   // lime — synthetic borrowers
-const CYAN = "#6aa9ac";  // turquoise — model / active state
+const REALC = "#64748b"; // slate — real borrowers
+const MAG = "#6aa9ac";   // turquoise — synthetic borrowers
+const CYAN = "#b5dfe1";  // light turquoise — model / active state
 
 const steps = [
   { k: "1. Your data", t: "Your bank’s loan history: plenty of good borrowers, very few defaults — the risky end of the chart is almost empty." },
@@ -119,14 +119,14 @@ export default function LucidHowItWorks() {
         type="button"
         onClick={() => pick(e)}
         animate={{ opacity: dimmed ? 0.38 : 1, scale: used && (active(1) || active(2)) ? 1.01 : 1 }}
-        className={`${card} relative w-full text-left ${used && (active(1) || active(2)) ? "border-[#10b981]/70 shadow-[0_0_40px_-15px_#10b981]" : "border-white/10"} ${dimmed ? "grayscale" : ""}`}
+        className={`${card} relative w-full text-left ${used && (active(1) || active(2)) ? "border-[#6aa9ac]/70 shadow-[0_0_40px_-15px_#6aa9ac]" : "border-white/10"} ${dimmed ? "grayscale" : ""}`}
       >
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/50"><meta.I className="h-3.5 w-3.5" style={{ color: MAG }} />{meta.sub}</p>
             <p className="mt-1 font-display text-lg font-bold">{meta.name}</p>
           </div>
-          <span className={`mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition ${chosen && on(1) ? "border-[#10b981]" : "border-white/25"}`}>
+          <span className={`mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 transition ${chosen && on(1) ? "border-[#6aa9ac]" : "border-white/25"}`}>
             {chosen && on(1) && <motion.span layoutId="enginedot" className="h-3 w-3 rounded-full" style={{ background: MAG }} />}
           </span>
         </div>
@@ -169,7 +169,7 @@ export default function LucidHowItWorks() {
           </div>
           <div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
             {/* engines: either / or */}
-            <div className={`relative rounded-3xl p-1 transition ${active(1) ? "bg-[#10b981]/5" : ""}`}>
+            <div className={`relative rounded-3xl p-1 transition ${active(1) ? "bg-[#6aa9ac]/5" : ""}`}>
               <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Synthetic data · choose one</p>
               <div className="space-y-2">
                 {engineCard("zgan")}
