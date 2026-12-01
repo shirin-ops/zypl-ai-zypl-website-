@@ -56,13 +56,13 @@ export default function LucidPage() {
       </PageHero>
 
       {/* HOW IT WORKS — animated explainer */}
-      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-ink py-24">
-        <div className="absolute left-1/2 top-1/3 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[#0f6b70]/30 blur-[160px]" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 max-w-3xl text-white">
+      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-ink py-20">
+        <div className="absolute left-1/2 top-1/3 h-[24rem] w-[48rem] -translate-x-1/2 rounded-full bg-brand/20 blur-[140px]" />
+        <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="mb-8 max-w-2xl text-white">
             <Reveal><Eyebrow dark>How Lucid works</Eyebrow></Reveal>
-            <Reveal delay={0.1}><h2 className="font-display mt-4 text-4xl font-bold leading-[1.02] sm:text-6xl">One engine per run. <span style={{ color: "#3fe0e8" }}>Your choice.</span></h2></Reveal>
-            <Reveal delay={0.2}><p className="mt-4 text-lg text-white/60">zGAN and zEDGE don’t work together — you choose one to enrich your data, and Lucid turns the result into a working scoring model.</p></Reveal>
+            <Reveal delay={0.1}><h2 className="font-display mt-4 text-3xl font-bold leading-[1.05] sm:text-5xl">One engine per run. <span className="text-lime">Your choice.</span></h2></Reveal>
+            <Reveal delay={0.2}><p className="mt-3 text-base text-white/60">zGAN and zEDGE don’t work together — you choose one to enrich your data, and Lucid turns the result into a working scoring model.</p></Reveal>
           </div>
           <Reveal delay={0.15}><LucidHowItWorks /></Reveal>
         </div>
