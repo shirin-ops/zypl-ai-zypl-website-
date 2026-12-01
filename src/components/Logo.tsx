@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
     <Image
-      src={light ? "/zypl-logo-white.png" : "/zypl-logo.png"}
+      src={light ? "/zypl-logo-white.png" : "/zypl-logo-emerald.png"}
       alt="zypl.ai"
       width={600}
       height={233}

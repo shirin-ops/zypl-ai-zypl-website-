@@ -11,9 +11,9 @@ const SYN: Record<Engine, number[]> = {
   // zEDGE: smoother spread across the whole risky half
   zedge: [0, 0, 0, 0, 1, 2, 2, 3, 3, 3, 3, 3],
 };
-const REALC = "#8b7dff"; // brand violet — real borrowers
+const REALC = "#94a3b8"; // slate — real borrowers
 const MAG = "#10b981";   // lime — synthetic borrowers
-const CYAN = "#19c3ff";  // brand cyan — model / active state
+const CYAN = "#6ee7b7";  // mint — model / active state
 
 const steps = [
   { k: "1. Your data", t: "Your bank’s loan history: plenty of good borrowers, very few defaults — the risky end of the chart is almost empty." },
@@ -104,7 +104,7 @@ export default function LucidHowItWorks() {
   const pick = (e: Engine) => { setEngine(e); setStep((s) => Math.max(s, 2)); setPlaying(false); };
   const active = (i: number) => step === i;
   const on = (i: number) => step >= i;
-  const ring = (i: number) => (active(i) ? "border-[#19c3ff]/70 shadow-[0_0_40px_-15px_#19c3ff]" : "border-white/10");
+  const ring = (i: number) => (active(i) ? "border-[#6ee7b7]/70 shadow-[0_0_40px_-15px_#6ee7b7]" : "border-white/10");
   const caption = step === 2 ? genText[engine] : steps[step].t;
 
   const engineCard = (e: Engine) => {
@@ -188,7 +188,7 @@ export default function LucidHowItWorks() {
             </div>
 
             {/* model */}
-            <div className={`${card} flex flex-col ${active(3) || active(4) ? "border-[#19c3ff]/70 shadow-[0_0_40px_-15px_#19c3ff]" : "border-white/10"}`}>
+            <div className={`${card} flex flex-col ${active(3) || active(4) ? "border-[#6ee7b7]/70 shadow-[0_0_40px_-15px_#6ee7b7]" : "border-white/10"}`}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Model</p>
               <p className="mt-1 font-display text-lg font-bold">Trained scoring model</p>
               <p className="mt-1 text-xs text-white/60">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import HeroVisual from "@/components/HeroVisual";
+import ScrollShowcase from "@/components/ScrollShowcase";
 import { AudienceTabs, StackFlow, UseCases, PocTimeline } from "@/components/HomeSections";
 import { Button, CTABand, Counter, Eyebrow, FAQ, Marquee, Reveal, SectionHeading, WordReveal } from "@/components/ui";
 import { news, partners, stats } from "@/lib/data";
@@ -56,6 +57,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* SCROLL SHOWCASE (Revolut-style) */}
+      <ScrollShowcase />
 
       {/* LOGOS */}
       <section className="border-b border-line py-10">
@@ -113,7 +117,7 @@ export default function Home() {
       {/* LUCID TEASER */}
       <section className="px-4 sm:px-6">
         <Reveal>
-          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#4136d9] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
+          <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-[#047857] to-ink p-8 text-white sm:p-14 lg:grid-cols-2 lg:gap-12">
             <div className="absolute inset-0 bg-grid opacity-30" />
             <div className="relative">
               <Eyebrow dark>How Lucid works</Eyebrow>

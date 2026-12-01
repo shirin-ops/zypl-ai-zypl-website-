@@ -19,13 +19,13 @@ const awards = [
 function Person({ p, dark = false }: { p: { name: string; role: string; bio: string; initials: string; photo?: string }; dark?: boolean }) {
   return (
     <div className={`group h-full overflow-hidden rounded-3xl transition ${dark ? "bg-white/[0.04] hover:bg-white/[0.08]" : "bg-paper hover:bg-ink hover:text-white"}`}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-line">
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#d9dbdf]">
         {p.photo ? (
-          <Image src={p.photo} alt={p.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+          <Image src={p.photo} alt={p.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top transition duration-700 group-hover:scale-105" />
         ) : (
           <span className="grid h-full place-items-center bg-gradient-to-br from-brand to-brand-2 font-display text-4xl font-bold text-white">{p.initials}</span>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-brand/40 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+        
       </div>
       <div className="p-6">
       <p className="font-display text-xl font-bold">{p.name}</p>

@@ -1,5 +1,15 @@
 // English → Russian dictionary. Keys are the exact English UI strings (whitespace-normalised).
 const ru: Record<string, string> = {
+  // ---------- Scroll showcase ----------
+  "Lucid · credit model": "Lucid · кредитная модель",
+  "synthetic rare defaults": "синтетических редких дефолтов",
+  "from application to decision": "от заявки до решения",
+  "Your scoring, reimagined.": "Скоринг, переосмысленный.",
+  "Generate the rare events your data is missing, build a model without code, and decide in milliseconds — all on one zypl stack.": "Сгенерируйте редкие события, которых не хватает вашим данным, постройте модель без кода и принимайте решения за миллисекунды — всё на одном стеке zypl.",
+  "Explore the products": "Смотреть продукты",
+  "Decisions & beyond": "Решения и не только",
+  "This is credit scoring, redefined. Approve more people with less risk — even when your data has never seen it coming.": "Это кредитный скоринг по-новому. Одобряйте больше людей с меньшим риском — даже когда ваши данные такого ещё не видели.",
+  "180 ms": "180 мс",
   // ---------- Navigation, header, footer ----------
   "Products": "Продукты",
   "About us": "О нас",
