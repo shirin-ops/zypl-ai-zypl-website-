@@ -15,18 +15,6 @@ const pipeline = [
   { icon: Rocket, t: "Deploy & monitor", d: "One-click REST API, bulk predictions, export to zypl.admin, drift monitoring." },
 ];
 
-const specs = [
-  ["Task types", "Classification · regression · clustering"],
-  ["Data in", ".csv · .xlsx · .xls · .parquet (≤ 300 MB) · DB connector"],
-  ["Validation", "Out-of-sample or out-of-time split, custom cut-off date"],
-  ["Encoding", "Weighted WoE · Target Mean Encoding · FeatureTools"],
-  ["Feature selection", "Manual · F-test · feature importance · SFA"],
-  ["Metrics", "AUC · Gini · F1 · PR-AUC · approval rate · real vs model NPL"],
-  ["Explainability", "SHAP per decision · reproducible configs · full history"],
-  ["Deployment", "REST endpoint + validator · on-prem or cloud · no GPU needed to score"],
-  ["Architecture", "FastAPI · PostgreSQL · Redis · containerised"],
-];
-
 const faq = [
   { q: "Do I need data scientists to use Lucid?", a: "No. Lucid is built so a risk analyst can go from raw file to deployed model. Data scientists still love it — every step is configurable, reproducible and logged." },
   { q: "zGAN or zEDGE — which should I pick?", a: "zGAN is faster and especially strong at rare events like fraud and defaults. zEDGE (diffusion + VAE) is more stable and predictable on complex, temporal data. Our advice: run both inside Lucid and compare their reports — it takes a few clicks." },
@@ -134,23 +122,6 @@ export default function LucidPage() {
               <p className="mt-8 font-display text-2xl font-bold">Governed by design.</p>
               <p className="mt-2 max-w-xl text-muted">Projects keep data agreements, usage restrictions and the full history of every action. Configurations are versioned and reproducible — exactly what your model-risk team will ask for.</p>
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* SPECS */}
-      <section className="bg-ink py-28 text-white">
-        <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHeading dark eyebrow="Under the hood" title="Technical specs." sub="For the data scientists and engineers in the room." />
-          <Reveal delay={0.1}>
-            <dl className="divide-y divide-white/10 border-y border-white/10">
-              {specs.map(([k, v]) => (
-                <div key={k} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr]">
-                  <dt className="text-sm text-white/45">{k}</dt>
-                  <dd className="font-mono text-sm">{v}</dd>
-                </div>
-              ))}
-            </dl>
           </Reveal>
         </div>
       </section>
