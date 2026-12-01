@@ -56,7 +56,7 @@ function DotsBg({ seed = 1, dense = 60 }: { seed?: number; dense?: number }) {
   });
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-      {pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.big ? 0.7 : 0.35} fill={p.big ? "#a7f3d0" : "rgba(255,255,255,.35)"} />)}
+      {pts.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.big ? 0.7 : 0.35} fill={p.big ? "#9fd0d2" : "rgba(255,255,255,.35)"} />)}
     </svg>
   );
 }
@@ -126,13 +126,13 @@ export default function ScrollShowcase() {
         </motion.div>
 
         {side(leftX, "gen", "from-[#064e3b] via-[#047857] to-[#10b981]", 3)}
-        {side(rightX, "decide", "from-[#0f172a] via-[#134e4a] to-[#0d9488]", 7)}
+        {side(rightX, "decide", "from-[#05090a] via-[#103d40] to-[#3d8587]", 7)}
 
         {/* centre frame (starts full-screen) */}
         <motion.div style={{ left, top, width, height, borderRadius: radius }} className="absolute z-10 overflow-hidden bg-gradient-to-br from-[#022c22] via-[#047857] to-[#34d399] shadow-2xl">
           <div className="absolute inset-0 bg-grid opacity-50" />
           <DotsBg seed={1} dense={90} />
-          <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#6ee7b7]/40 blur-[100px]" />
+          <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-[#6aa9ac]/40 blur-[100px]" />
           <motion.div style={{ opacity: heroText, y: heroY }} className="absolute left-0 top-0 max-w-2xl px-6 pt-28 text-white sm:px-16 sm:pt-36">
             <h2 className="font-display text-5xl font-bold leading-[0.95] sm:text-8xl">Our products</h2>
             <p className="mt-5 max-w-md text-base text-white/80 sm:text-lg">Three products that work as one: generate the data you’re missing, build the model, and make the decision.</p>

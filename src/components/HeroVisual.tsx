@@ -44,7 +44,7 @@ export default function HeroVisual() {
         <defs>
           <linearGradient id="hv" x1="0" x2="1">
             <stop offset="0" stopColor="#059669" />
-            <stop offset="1" stopColor="#6ee7b7" />
+            <stop offset="1" stopColor="#6aa9ac" />
           </linearGradient>
         </defs>
       </svg>

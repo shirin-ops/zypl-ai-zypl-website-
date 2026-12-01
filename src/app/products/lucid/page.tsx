@@ -43,8 +43,8 @@ export default function LucidPage() {
       </PageHero>
 
       {/* HOW IT WORKS — animated explainer */}
-      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-ink py-20">
-        <div className="absolute left-1/2 top-1/3 h-[24rem] w-[48rem] -translate-x-1/2 rounded-full bg-brand/20 blur-[140px]" />
+      <section id="how" className="relative scroll-mt-20 overflow-hidden bg-[#05090a] py-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_15%,#134a4c_0%,transparent_45%),radial-gradient(ellipse_at_50%_100%,#1c4140_0%,transparent_50%),radial-gradient(ellipse_at_10%_60%,#0b1617_0%,transparent_60%)]" />
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <div className="mb-8 max-w-2xl text-white">
             <Reveal><Eyebrow dark>How Lucid works</Eyebrow></Reveal>

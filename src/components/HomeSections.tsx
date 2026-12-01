@@ -69,8 +69,8 @@ export function AudienceTabs() {
 const stack = [
   { name: "zGAN + zEDGE", role: "Generate", desc: "Synthetic data engines that create realistic rare events — defaults, fraud, crises — your history barely contains.", icon: Sparkles, href: "/products/synthetic-data", color: "from-lime to-brand-2" },
   { name: "zypl Foundation", role: "Pretrain", desc: "A credit-native foundation model pretrained only on synthetic data. Scores from the very first application.", icon: Brain, href: RND_LABS_URL, color: "from-brand-2 to-brand" },
-  { name: "Lucid", role: "Build", desc: "No-code AutoML with an AI agent: upload data, generate synthetic rows, train, validate and deploy.", icon: Workflow, href: "/products/lucid", color: "from-brand to-[#0d9488]" },
-  { name: "zypl.admin", role: "Decide", desc: "Real-time decisioning: thresholds, stop-factors, dashboards, monitoring and audit across the loan lifecycle.", icon: LayoutDashboard, href: "/products/zadmin", color: "from-[#0d9488] to-coral" },
+  { name: "Lucid", role: "Build", desc: "No-code AutoML with an AI agent: upload data, generate synthetic rows, train, validate and deploy.", icon: Workflow, href: "/products/lucid", color: "from-brand to-[#3d8587]" },
+  { name: "zypl.admin", role: "Decide", desc: "Real-time decisioning: thresholds, stop-factors, dashboards, monitoring and audit across the loan lifecycle.", icon: LayoutDashboard, href: "/products/zadmin", color: "from-[#3d8587] to-coral" },
 ];
 
 export function StackFlow() {

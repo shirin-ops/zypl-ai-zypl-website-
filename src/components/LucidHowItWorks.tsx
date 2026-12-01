@@ -13,7 +13,7 @@ const SYN: Record<Engine, number[]> = {
 };
 const REALC = "#94a3b8"; // slate — real borrowers
 const MAG = "#10b981";   // lime — synthetic borrowers
-const CYAN = "#6ee7b7";  // mint — model / active state
+const CYAN = "#6aa9ac";  // turquoise — model / active state
 
 const steps = [
   { k: "1. Your data", t: "Your bank’s loan history: plenty of good borrowers, very few defaults — the risky end of the chart is almost empty." },
@@ -104,7 +104,7 @@ export default function LucidHowItWorks() {
   const pick = (e: Engine) => { setEngine(e); setStep((s) => Math.max(s, 2)); setPlaying(false); };
   const active = (i: number) => step === i;
   const on = (i: number) => step >= i;
-  const ring = (i: number) => (active(i) ? "border-[#6ee7b7]/70 shadow-[0_0_40px_-15px_#6ee7b7]" : "border-white/10");
+  const ring = (i: number) => (active(i) ? "border-[#6aa9ac]/70 shadow-[0_0_40px_-15px_#6aa9ac]" : "border-white/10");
   const caption = step === 2 ? genText[engine] : steps[step].t;
 
   const engineCard = (e: Engine) => {
@@ -147,8 +147,8 @@ export default function LucidHowItWorks() {
   return (
     <div ref={ref} className="relative text-white">
       {/* progress */}
-      <div className="mb-4 h-0.5 w-full overflow-hidden rounded-full bg-white/10">
-        <motion.div className="h-full" style={{ background: CYAN }} animate={{ width: `${((step + 1) / 5) * 100}%` }} transition={{ duration: 0.3 }} />
+      <div className="mb-4 h-px w-full rounded-full bg-white/10">
+        <motion.div className="h-full" style={{ background: `linear-gradient(90deg, transparent, ${CYAN})`, boxShadow: `0 0 12px 1px ${CYAN}` }} animate={{ width: `${((step + 1) / 5) * 100}%` }} transition={{ duration: 0.3 }} />
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,3fr)]">
@@ -188,7 +188,7 @@ export default function LucidHowItWorks() {
             </div>
 
             {/* model */}
-            <div className={`${card} flex flex-col ${active(3) || active(4) ? "border-[#6ee7b7]/70 shadow-[0_0_40px_-15px_#6ee7b7]" : "border-white/10"}`}>
+            <div className={`${card} flex flex-col ${active(3) || active(4) ? "border-[#6aa9ac]/70 shadow-[0_0_40px_-15px_#6aa9ac]" : "border-white/10"}`}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Model</p>
               <p className="mt-1 font-display text-lg font-bold">Trained scoring model</p>
               <p className="mt-1 text-xs text-white/60">
