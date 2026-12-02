@@ -134,6 +134,13 @@ export function UseCases() {
   );
 }
 
+const pocTech = [
+  { w: "Week 1", t: "Data & target", d: "Schema mapping, target definition (e.g. 90+ DPD), out-of-time cut-off, baseline metrics." },
+  { w: "Week 2", t: "Generate & train", d: "zGAN or zEDGE trained on your sample; challenger models with calibration and tuning." },
+  { w: "Weeks 3–4", t: "OOT validation", d: "Gini, AUC, PR-AUC, PSI and approval at fixed risk vs your current model." },
+  { w: "Then", t: "Shadow mode", d: "8+ weeks scoring live traffic in parallel before any decision is switched." },
+];
+
 const poc = [
   { w: "Week 1", t: "Kick-off", d: "NDA, anonymised data transfer, agreed Gini and approval targets." },
   { w: "Week 2", t: "Generate & train", d: "zGAN / zEDGE enrich your sample; Lucid trains challenger models." },
@@ -141,15 +148,16 @@ const poc = [
   { w: "Then", t: "Go live", d: "8+ weeks of shadow scoring, your model-risk sign-off, then production." },
 ];
 
-export function PocTimeline() {
+export function PocTimeline({ tech = false }: { tech?: boolean }) {
+  const list = tech ? pocTech : poc;
   return (
     <div className="grid gap-4 md:grid-cols-4">
-      {poc.map((p, i) => (
+      {list.map((p, i) => (
         <motion.div key={p.w} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className="relative rounded-3xl border border-line p-6">
           <span className="font-display text-sm font-bold text-brand">{p.w}</span>
           <p className="mt-3 font-display text-xl font-bold">{p.t}</p>
           <p className="mt-2 text-sm text-muted">{p.d}</p>
-          {i < poc.length - 1 && <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-ink text-xs text-white md:grid">→</span>}
+          {i < list.length - 1 && <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-ink text-xs text-white md:grid">→</span>}
         </motion.div>
       ))}
     </div>

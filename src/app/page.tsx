@@ -5,7 +5,25 @@ import ScrollShowcase from "@/components/ScrollShowcase";
 import SceneBg from "@/components/SceneBg";
 import { AudienceTabs, StackFlow, UseCases, PocTimeline } from "@/components/HomeSections";
 import { Button, CTABand, Counter, Eyebrow, FAQ, Marquee, Reveal, SectionHeading, WordReveal } from "@/components/ui";
+import { Aud } from "@/components/Prefs";
+import { AudienceCards } from "@/components/AudienceChooser";
+import { TechArchitecture } from "@/components/TechBlocks";
 import { news, partners, stats } from "@/lib/data";
+
+const bizFaq = [
+  { q: "How quickly will we see results?", a: "A paid proof of concept takes about four weeks on your own data. If it hits the agreed targets, contracting and go-live usually follow within a few months — including 8+ weeks of shadow scoring." },
+  { q: "What if zypl doesn’t beat our current model?", a: "Then it doesn’t go live. Targets for Gini, approvals or risk are agreed before the pilot, and our model only replaces yours after beating it on your data." },
+  { q: "How is zypl paid?", a: "A fixed-fee proof of concept, then a subscription licence per model or use case. As you add use cases — collections, fraud, provisioning — you add models, not new vendors." },
+  { q: "Do we need our own data science team?", a: "No. Lucid is no-code and our team supports the pilot end to end. If you do have data scientists, they keep full control of every step." },
+  { q: "Will it satisfy our regulator?", a: "Every decision comes with an explanation, every action is logged, and models pass your own model-risk validation before going live. zypl is ISO/IEC 27001:2022 certified." },
+];
+
+const techStats = [
+  ["+0.029", "mean ROC-AUC uplift, zEDGE on 62 datasets"],
+  ["+20%", "PR-AUC on a bank backtest (zEDGE)"],
+  ["6 / 7", "head-to-head wins vs SMOTE (zGAN)"],
+  ["5–10%", "synthetic share where gains hold out-of-time"],
+];
 
 const techFaq = [
   { q: "Can it run on-premise?", a: "Yes. Lucid and zypl.admin ship as containers and run fully inside your infrastructure or private cloud. Nothing leaves your perimeter; no GPU is required for scoring." },
@@ -22,38 +40,70 @@ export default function Home() {
         <SceneBg scene="data" eager shade={0.5} fadeLeft />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <Reveal><Eyebrow dark>Synthetic AI for financial decisions</Eyebrow></Reveal>
-            <h1 className="font-display mt-6 text-5xl font-bold leading-[0.95] sm:text-7xl xl:text-[5.5rem]">
-              <WordReveal text="Decide on the future," />
-              <br />
-              <span className="text-gradient"><WordReveal text="not just the past." /></span>
-            </h1>
-            <Reveal delay={0.5}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
-                Every model learns from history. Ours also learns from the futures your data has never seen — so banks, lenders and governments approve more people with less risk.
-              </p>
-            </Reveal>
-            <Reveal delay={0.65}>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Button href="/contact" variant="light">Book a demo</Button>
-                <Link href="/products/lucid#how" className="group inline-flex items-center gap-3 rounded-full px-4 py-3.5 text-sm font-semibold text-white">
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition group-hover:bg-lime group-hover:text-ink"><Play className="h-4 w-4" /></span>
-                  See how Lucid works
-                </Link>
-              </div>
-            </Reveal>
+            <Aud
+              business={<>
+                <Reveal><Eyebrow dark>Synthetic AI for financial decisions</Eyebrow></Reveal>
+                <h1 className="font-display mt-6 text-5xl font-bold leading-[0.95] sm:text-7xl xl:text-[5.5rem]">
+                  <WordReveal text="Decide on the future," />
+                  <br />
+                  <span className="text-gradient"><WordReveal text="not just the past." /></span>
+                </h1>
+                <Reveal delay={0.5}>
+                  <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
+                    Every model learns from history. Ours also learns from the futures your data has never seen — so banks, lenders and governments approve more people with less risk.
+                  </p>
+                </Reveal>
+                <Reveal delay={0.65}>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <Button href="/contact" variant="light">Book a demo</Button>
+                    <Link href="/products/lucid#how" className="group inline-flex items-center gap-3 rounded-full px-4 py-3.5 text-sm font-semibold text-white">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 transition group-hover:bg-lime group-hover:text-ink"><Play className="h-4 w-4" /></span>
+                      See how Lucid works
+                    </Link>
+                  </div>
+                </Reveal>
+              </>}
+              tech={<>
+                <Reveal><Eyebrow dark>For data science & engineering teams</Eyebrow></Reveal>
+                <h1 className="font-display mt-6 text-5xl font-bold leading-[0.95] sm:text-7xl xl:text-[5.5rem]">
+                  <WordReveal text="Model the tails," />
+                  <br />
+                  <span className="text-gradient"><WordReveal text="not just the mean." /></span>
+                </h1>
+                <Reveal delay={0.5}>
+                  <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
+                    Tabular generative models — zGAN (adversarial) and zEDGE (latent diffusion) — augment your training data with rare defaults and fraud. Lucid trains, validates out-of-time and serves the model over REST; zypl.admin runs the decision layer.
+                  </p>
+                </Reveal>
+                <Reveal delay={0.65}>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <Button href="#architecture" variant="light">See the architecture</Button>
+                    <Button href="/contact" variant="ghostDark">Talk to an engineer</Button>
+                  </div>
+                </Reveal>
+              </>}
+            />
+            <Reveal delay={0.8}><AudienceCards /></Reveal>
           </div>
           <HeroVisual />
         </div>
 
         {/* stats */}
         <div className="relative mx-auto mt-24 grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 px-0 sm:mx-6 lg:mx-auto lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-[#05090a]/75 p-6 backdrop-blur-md sm:p-8">
-              <p className="font-display text-4xl font-bold sm:text-5xl"><Counter to={s.to} prefix={s.prefix} suffix={s.suffix} /></p>
-              <p className="mt-2 text-sm text-white/55">{s.label}</p>
-            </div>
-          ))}
+          <Aud
+            business={stats.map((s) => (
+              <div key={s.label} className="bg-[#05090a]/75 p-6 backdrop-blur-md sm:p-8">
+                <p className="font-display text-4xl font-bold sm:text-5xl"><Counter to={s.to} prefix={s.prefix} suffix={s.suffix} /></p>
+                <p className="mt-2 text-sm text-white/55">{s.label}</p>
+              </div>
+            ))}
+            tech={techStats.map(([v, l]) => (
+              <div key={l} className="bg-[#05090a]/75 p-6 backdrop-blur-md sm:p-8">
+                <p className="font-display text-4xl font-bold sm:text-5xl">{v}</p>
+                <p className="mt-2 font-mono text-xs text-white/55">{l}</p>
+              </div>
+            ))}
+          />
         </div>
       </section>
 
@@ -70,21 +120,28 @@ export default function Home() {
       <section className="relative overflow-hidden bg-ink py-32 text-white">
         <SceneBg scene="swans" shade={0.66} />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <Reveal>
-          <p className="font-display max-w-5xl text-3xl font-bold leading-[1.15] sm:text-5xl">
-            Every model needs history. <span className="text-white/55">But the borrowers who need credit most — new, thin-file, in emerging markets — have the least of it. And when a black swan hits, history stops being a guide.</span>
-          </p>
-        </Reveal>
+        <Aud
+          business={<Reveal>
+            <p className="font-display max-w-5xl text-3xl font-bold leading-[1.15] sm:text-5xl">
+              Every model needs history. <span className="text-white/55">But the borrowers who need credit most — new, thin-file, in emerging markets — have the least of it. And when a black swan hits, history stops being a guide.</span>
+            </p>
+          </Reveal>}
+          tech={<Reveal>
+            <p className="font-display max-w-5xl text-3xl font-bold leading-[1.15] sm:text-5xl">
+              Credit data is imbalanced and non-stationary. <span className="text-white/55">With defaults at 1–3%, a classifier learns from a few hundred positives — and a regime shift moves the decision boundary out from under it. Synthetic minority and tail samples show the model the region where errors cost most.</span>
+            </p>
+          </Reveal>}
+        />
         <div className="mt-16 grid gap-4 md:grid-cols-3">
           {[
-            ["26M", "customer histories a leading neobank needed to train its foundation model"],
-            ["~$1T", "of unexpected bank provisions triggered by COVID-19 alone"],
-            ["$5.2T", "of unmet SME financing demand every year"],
-          ].map(([v, l], i) => (
+            ["26M", "customer histories a leading neobank needed to train its foundation model", "1–3%", "typical share of defaults: severe class imbalance"],
+            ["~$1T", "of unexpected bank provisions triggered by COVID-19 alone", "OOT", "every gain is confirmed on a later, out-of-time period"],
+            ["$5.2T", "of unmet SME financing demand every year", ">30%", "synthetic share where quality drops as the model memorises synthetic rows"],
+          ].map(([v, l, tv, tl], i) => (
             <Reveal key={v} delay={i * 0.1}>
               <div className="rounded-3xl border border-white/15 bg-black/30 p-8 backdrop-blur-md">
-                <p className="font-display text-5xl font-bold text-coral">{v}</p>
-                <p className="mt-3 text-white/65">{l}</p>
+                <p className="font-display text-5xl font-bold text-coral"><Aud business={v} tech={tv} /></p>
+                <p className="mt-3 text-white/65"><Aud business={l} tech={tl} /></p>
               </div>
             </Reveal>
           ))}
@@ -93,9 +150,14 @@ export default function Home() {
       </section>
 
       {/* AUDIENCES */}
-      <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
-        <SectionHeading eyebrow="Who it’s for" title={<>One stack. <span className="text-brand">Three kinds of impact.</span></>} />
-        <div className="mt-12"><AudienceTabs /></div>
+      <section id="architecture" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-28 sm:px-6">
+        <Aud
+          business={<>
+            <SectionHeading eyebrow="Who it’s for" title={<>One stack. <span className="text-brand">Three kinds of impact.</span></>} />
+            <div className="mt-12"><AudienceTabs /></div>
+          </>}
+          tech={<TechArchitecture />}
+        />
       </section>
 
       {/* STACK */}
@@ -142,24 +204,49 @@ export default function Home() {
 
       {/* HOW WE START */}
       <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
-        <SectionHeading eyebrow="How we start" title={<>Four weeks to proof. <span className="text-muted">On your data.</span></>} sub="80% of our proofs of concept hit their target, and 90% of live contracts stay with us." />
-        <div className="mt-12"><PocTimeline /></div>
+        <Aud
+          business={<>
+            <SectionHeading eyebrow="How we start" title={<>Four weeks to proof. <span className="text-muted">On your data.</span></>} sub="80% of our proofs of concept hit their target, and 90% of live contracts stay with us." />
+            <div className="mt-12"><PocTimeline /></div>
+          </>}
+          tech={<>
+            <SectionHeading eyebrow="Validation protocol" title={<>How we prove it. <span className="text-muted">On your data.</span></>} sub="The same protocol on every pilot: metrics agreed up front, out-of-time testing, shadow mode before production." />
+            <div className="mt-12"><PocTimeline tech /></div>
+          </>}
+        />
       </section>
 
       {/* FOR TECH TEAMS */}
       <section className="bg-paper py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
-          <div>
-            <SectionHeading eyebrow="Security & compliance" title="Built to pass your model-risk review." sub="Straight answers on deployment, data security and compliance — for your risk, IT and security teams." />
-            <Reveal delay={0.1}>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {["ISO/IEC 27001:2022", "On-prem", "REST API", "SHAP", "IFRS 9", "OOT validation", "Audit log"].map((t) => (
-                  <span key={t} className="rounded-full border border-line bg-white px-3 py-1.5 font-mono text-xs">{t}</span>
-                ))}
+          <Aud
+            business={<>
+              <div>
+                <SectionHeading eyebrow="Before you decide" title="The questions every bank asks us first." sub="Time to value, risk, cost — and what happens if it doesn’t work." />
+                <Reveal delay={0.1}>
+                  <div className="mt-8 flex flex-wrap gap-2">
+                    {["4-week pilot", "Paid PoC", "Shadow mode", "Live only if better", "Explainable decisions"].map((t) => (
+                      <span key={t} className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold">{t}</span>
+                    ))}
+                  </div>
+                </Reveal>
               </div>
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}><FAQ items={techFaq} /></Reveal>
+              <Reveal delay={0.1}><FAQ items={bizFaq} /></Reveal>
+            </>}
+            tech={<>
+              <div>
+                <SectionHeading eyebrow="Security & compliance" title="Built to pass your model-risk review." sub="Straight answers on deployment, data security and compliance — for your risk, IT and security teams." />
+                <Reveal delay={0.1}>
+                  <div className="mt-8 flex flex-wrap gap-2">
+                    {["ISO/IEC 27001:2022", "On-prem", "REST API", "SHAP", "IFRS 9", "OOT validation", "Audit log"].map((t) => (
+                      <span key={t} className="rounded-full border border-line bg-white px-3 py-1.5 font-mono text-xs">{t}</span>
+                    ))}
+                  </div>
+                </Reveal>
+              </div>
+              <Reveal delay={0.1}><FAQ items={techFaq} /></Reveal>
+            </>}
+          />
         </div>
       </section>
 
@@ -184,7 +271,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CTABand />
+      <Aud business={<CTABand />} tech={<CTABand title="Send a sample. Get a validation report." sub="Share an anonymised dataset and your target definition — we return an out-of-time report against your current model: Gini, AUC, PR-AUC and PSI." />} />
     </>
   );
 }

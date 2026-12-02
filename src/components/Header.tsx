@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, Workflow, LayoutDashboard, Sparkles, ArrowUpRight } from "lucide-react";
 import Logo from "./Logo";
 import { RND_LABS_URL } from "@/lib/links";
-import { PrefsToggles, usePrefs } from "./Prefs";
+import { AudienceToggle, PrefsToggles, usePrefs, type Audience } from "./Prefs";
 
 const products = [
   { href: "/products/lucid", name: "Lucid", desc: "No-code AutoML: from bank data to a deployed model", icon: Workflow, tag: "Build" },
@@ -95,6 +95,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-2">
+          <AudienceToggle onDark={onDark} />
           <PrefsToggles onDark={onDark} />
           <Link href="/contact" className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition xl:inline-flex ${onDark ? "bg-white text-ink hover:bg-lime" : "bg-ink text-white hover:bg-brand"}`}>
             Book a demo
@@ -109,6 +110,10 @@ export default function Header() {
         {mobile && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-b border-line bg-white text-ink lg:hidden">
             <div className="space-y-1 px-4 pb-6 pt-2">
+              <div className="flex items-center justify-between rounded-2xl bg-paper p-3">
+                <span className="text-sm font-semibold">View</span>
+                <MobileAudience />
+              </div>
               <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-widest text-muted">Products</p>
               {products.map((p) => (
                 <Link key={p.href} href={p.href} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-paper">
@@ -126,5 +131,19 @@ export default function Header() {
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function MobileAudience() {
+  const { audience, setAudience } = usePrefs();
+  const cur = audience ?? "business";
+  return (
+    <div className="flex rounded-full border border-ink/15 p-0.5 text-xs font-semibold">
+      {(["business", "tech"] as Audience[]).map((a) => (
+        <button key={a} onClick={() => setAudience(a)} aria-pressed={cur === a} className={`rounded-full px-3 py-1.5 ${cur === a ? "pill-on bg-ink text-white" : "opacity-60"}`}>
+          {a === "business" ? "Business" : "Tech"}
+        </button>
+      ))}
+    </div>
   );
 }

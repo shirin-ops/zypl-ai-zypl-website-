@@ -145,7 +145,9 @@ export function CTABand({ title = "See what your data hasn’t seen yet.", sub =
   );
 }
 
-export function PageHero({ eyebrow, title, sub, children, dark = true, scene }: { eyebrow: string; title: string; sub: React.ReactNode; children?: React.ReactNode; dark?: boolean; scene?: Scene }) {
+export function PageHero({ eyebrow, title, sub, children, dark = true, scene, tech }: { eyebrow: string; title: string; sub: React.ReactNode; children?: React.ReactNode; dark?: boolean; scene?: Scene; tech?: { title: string; sub: React.ReactNode; eyebrow?: string } }) {
+  const { audience } = usePrefs();
+  if (audience === "tech" && tech) { title = tech.title; sub = tech.sub; eyebrow = tech.eyebrow ?? eyebrow; }
   return (
     <section className={`relative overflow-hidden pt-32 pb-20 sm:pt-40 ${dark ? "bg-ink text-white" : "bg-paper"}`}>
       {scene ? (
@@ -158,7 +160,7 @@ export function PageHero({ eyebrow, title, sub, children, dark = true, scene }: 
       )}
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal><Eyebrow dark={dark}>{eyebrow}</Eyebrow></Reveal>
-        <h1 className="font-display mt-6 max-w-5xl text-5xl font-bold leading-[0.98] sm:text-7xl md:text-8xl"><WordReveal text={title} /></h1>
+        <h1 className="font-display mt-6 max-w-5xl text-5xl font-bold leading-[0.98] sm:text-7xl md:text-8xl"><WordReveal key={title} text={title} /></h1>
         <Reveal delay={0.3}><p className={`mt-8 max-w-2xl text-lg leading-relaxed sm:text-xl ${dark ? "text-white/70" : "text-muted"}`}>{sub}</p></Reveal>
         {children}
       </div>

@@ -5,8 +5,9 @@ import ru from "@/lib/i18n/ru";
 
 type Lang = "en" | "ru";
 type Theme = "light" | "dark";
-type Ctx = { lang: Lang; theme: Theme; setLang: (l: Lang) => void; setTheme: (t: Theme) => void; t: (s: string) => string };
-const PrefsCtx = createContext<Ctx>({ lang: "en", theme: "light", setLang: () => {}, setTheme: () => {}, t: (s) => s });
+export type Audience = "business" | "tech";
+type Ctx = { lang: Lang; theme: Theme; audience: Audience | null; setLang: (l: Lang) => void; setTheme: (t: Theme) => void; setAudience: (a: Audience) => void; t: (s: string) => string };
+const PrefsCtx = createContext<Ctx>({ lang: "en", theme: "light", audience: null, setLang: () => {}, setTheme: () => {}, setAudience: () => {}, t: (s) => s });
 export const usePrefs = () => useContext(PrefsCtx);
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -26,12 +27,19 @@ function read(k: string) { try { return localStorage.getItem(k); } catch { retur
 export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
   const [theme, setThemeState] = useState<Theme>("light");
+  const [audience, setAudienceState] = useState<Audience | null>(null);
   const originals = useRef(new Map<Node, string>());
   const attrOriginals = useRef(new Map<Element, Record<string, string>>());
 
   useEffect(() => {
     if (read("zypl-lang") === "ru") setLangState("ru");
     setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    // ?for=tech | ?for=business wins (shareable links), then the saved choice
+    const q = new URLSearchParams(window.location.search).get("for");
+    const fromUrl = q === "tech" || q === "business" ? (q as Audience) : null;
+    const saved = read("zypl-audience");
+    const a = fromUrl ?? (saved === "tech" || saved === "business" ? (saved as Audience) : null);
+    if (a) { setAudienceState(a); if (fromUrl) store("zypl-audience", fromUrl); }
   }, []);
 
   const setTheme = useCallback((t: Theme) => {
@@ -40,6 +48,12 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     store("zypl-theme", t);
   }, []);
   const setLang = useCallback((l: Lang) => { setLangState(l); store("zypl-lang", l); }, []);
+  const setAudience = useCallback((a: Audience) => {
+    setAudienceState(a);
+    store("zypl-audience", a);
+    document.documentElement.dataset.audience = a;
+    document.querySelector("main")?.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+  }, []);
 
   // DOM translation layer: swaps known English strings for Russian, and restores them on switch back.
   useEffect(() => {
@@ -101,7 +115,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   }, [lang]);
 
   const t = useCallback((s: string) => (lang === "ru" ? translate(s) ?? s : s), [lang]);
-  return <PrefsCtx.Provider value={{ lang, theme, setLang, setTheme, t }}>{children}</PrefsCtx.Provider>;
+  return <PrefsCtx.Provider value={{ lang, theme, audience, setLang, setTheme, setAudience, t }}>{children}</PrefsCtx.Provider>;
 }
 
 export function PrefsToggles({ onDark }: { onDark: boolean }) {
@@ -128,6 +142,41 @@ export function PrefsToggles({ onDark }: { onDark: boolean }) {
       >
         {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>
+    </div>
+  );
+}
+
+/** Renders the business or the technical variant of a block (business is the default and what search engines see). */
+export function Aud({ business, tech }: { business: React.ReactNode; tech: React.ReactNode }) {
+  const { audience } = usePrefs();
+  return <>{audience === "tech" ? tech : business}</>;
+}
+export function ForTech({ children }: { children: React.ReactNode }) {
+  const { audience } = usePrefs();
+  return audience === "tech" ? <>{children}</> : null;
+}
+export function ForBusiness({ children }: { children: React.ReactNode }) {
+  const { audience } = usePrefs();
+  return audience === "tech" ? null : <>{children}</>;
+}
+
+export function AudienceToggle({ onDark }: { onDark: boolean }) {
+  const { audience, setAudience, t } = usePrefs();
+  const cur = audience ?? "business";
+  const base = onDark ? "border-white/20 text-white" : "border-ink/15 text-ink";
+  return (
+    <div className={`hidden items-center rounded-full border p-0.5 text-xs font-semibold md:flex ${base}`} role="group" aria-label={t("Site view")} data-no-i18n>
+      {(["business", "tech"] as Audience[]).map((a) => (
+        <button
+          key={a}
+          onClick={() => setAudience(a)}
+          aria-pressed={cur === a}
+          title={a === "business" ? t("Business view") : t("Technical view")}
+          className={`rounded-full px-2.5 py-1 transition ${cur === a ? (onDark ? "bg-white text-ink" : "bg-ink text-white") : "opacity-60 hover:opacity-100"}`}
+        >
+          {a === "business" ? t("Business") : t("Tech")}
+        </button>
+      ))}
     </div>
   );
 }

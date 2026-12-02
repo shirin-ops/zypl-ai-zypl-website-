@@ -4,6 +4,8 @@ import AgentChat from "@/components/AgentChat";
 import LucidHowItWorks from "@/components/LucidHowItWorks";
 import { Button, CTABand, Eyebrow, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
 import SceneBg from "@/components/SceneBg";
+import { Aud, ForTech } from "@/components/Prefs";
+import { CodeSample, SpecTable } from "@/components/TechBlocks";
 
 export const metadata: Metadata = { title: "Lucid — no-code AutoML for financial institutions", description: "Upload bank data, enrich it with zGAN or zEDGE synthetic data, train, validate and deploy scoring models without writing code." };
 
@@ -24,21 +26,81 @@ const faq = [
   { q: "Where does our data live?", a: "Wherever you want. Lucid runs on-prem or in your private cloud. Synthetic data is used only for training — it never enters production decisions." },
 ];
 
+const techFaq = [
+  { q: "Which algorithms and encodings are available?", a: "Gradient boosting (CatBoost) with optional probability calibration and automatic hyper-parameter tuning. Categorical features via weighted WoE and target-mean encoding; FeatureTools for lags, windows and calendar features; optional macro indicators joined on a date column." },
+  { q: "How are leakage and overfitting handled?", a: "Out-of-sample or out-of-time splits with a custom cut-off date. The Lucid Agent runs explicit leakage and overfitting checks, and every configuration is versioned so runs are reproducible." },
+  { q: "What does a generator run need?", a: "A prepared dataset with a target column. Pick zGAN or zEDGE and a mode — Fast, Medium, Advanced or Custom (batch size, epochs; diffusion and VAE settings for zEDGE) — then generate with Combine ON (real + synthetic) or OFF." },
+  { q: "What do I get from the Deployment API?", a: "An endpoint URL and a request validator per model, sample request bodies and a test console. Bulk prediction scores blind datasets and reports AUC, Gini, F1, PR-AUC, approval rate and real vs model NPL." },
+  { q: "What does it run on?", a: "A containerised FastAPI service backed by PostgreSQL and Redis, on-prem or in a private cloud. Scoring runs on CPU — no GPU required." },
+];
+
+const specs: [string, string][] = [
+  ["Task types", "Classification · regression · clustering"],
+  ["Data in", ".csv · .xlsx · .xls · .parquet (≤ 300 MB) · DB connector"],
+  ["Validation", "Out-of-sample or out-of-time split, custom cut-off date"],
+  ["Encoding", "Weighted WoE · Target Mean Encoding · FeatureTools"],
+  ["Feature selection", "Manual · F-test · feature importance · SFA"],
+  ["Synthetic data", "zGAN or zEDGE · Fast / Medium / Advanced / Custom · Combine ON/OFF"],
+  ["Metrics", "AUC · Gini · F1 · PR-AUC · approval rate · real vs model NPL"],
+  ["Explainability", "SHAP per decision · reproducible configs · full history"],
+  ["Deployment", "REST endpoint + validator · on-prem or cloud · no GPU needed to score"],
+  ["Architecture", "FastAPI · PostgreSQL · Redis · containerised"],
+];
+
+const apiReq = `POST /v1/models/credit-scoring-v1/predict
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{
+  "age": 34,
+  "monthly_income": 1450,
+  "dti": 0.31,
+  "history_months": 7,
+  "region": "north",
+  "product": "consumer_loan"
+}`;
+const apiRes = `200 OK
+
+{
+  "model": "credit-scoring-v1",
+  "pd": 0.024,
+  "score": 742,
+  "decision": "approve",
+  "reasons": [
+    { "feature": "monthly_income", "shap": -0.41 },
+    { "feature": "dti", "shap": -0.18 },
+    { "feature": "history_months", "shap": 0.12 }
+  ]
+}`;
+
 export default function LucidPage() {
   return (
     <>
-      <PageHero scene="data" eyebrow="Lucid · no-code AutoML" title="Your scoring team, in one platform." sub="Lucid turns bank data into deployed, explainable models — with synthetic data from zGAN or zEDGE built in. No code. No months-long projects.">
+      <PageHero scene="data" eyebrow="Lucid · no-code AutoML" title="Your scoring team, in one platform." sub="Lucid turns bank data into deployed, explainable models — with synthetic data from zGAN or zEDGE built in. No code. No months-long projects." tech={{ eyebrow: "Lucid · AutoML for credit risk", title: "AutoML for credit risk, synthetic data built in.", sub: "Validation, EDA and SFA, WoE / TME encoding, zGAN or zEDGE augmentation, calibrated gradient boosting, OOS / OOT validation, SHAP — and a REST endpoint per model. Every step configurable, versioned and logged." }}>
         <Reveal delay={0.5}>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button href="#how" variant="light">See how it works</Button>
-            <Button href="/contact" variant="ghostDark">Book a walkthrough</Button>
+            <Aud
+              business={<>
+                <Button href="#how" variant="light">See how it works</Button>
+                <Button href="/contact" variant="ghostDark">Book a walkthrough</Button>
+              </>}
+              tech={<>
+                <Button href="#api" variant="light">See the API</Button>
+                <Button href="#how" variant="ghostDark">See the pipeline</Button>
+              </>}
+            />
           </div>
         </Reveal>
         <Reveal delay={0.6}>
           <div className="mt-16 grid max-w-3xl grid-cols-3 gap-6 border-t border-white/10 pt-8">
-            {[["Days", "not months, to a validated model"], ["0", "lines of code required"], ["1 click", "from model to live API"]].map(([v, l]) => (
-              <div key={l}><p className="font-display text-3xl font-bold sm:text-4xl">{v}</p><p className="mt-1 text-sm text-white/55">{l}</p></div>
-            ))}
+            <Aud
+              business={[["Days", "not months, to a validated model"], ["0", "lines of code required"], ["1 click", "from model to live API"]].map(([v, l]) => (
+                <div key={l}><p className="font-display text-3xl font-bold sm:text-4xl">{v}</p><p className="mt-1 text-sm text-white/55">{l}</p></div>
+              ))}
+              tech={[["OOS / OOT", "validation splits, custom cut-off"], ["≤ 300 MB", "CSV · XLSX · Parquet or DB connector"], ["REST", "endpoint + validator per model"]].map(([v, l]) => (
+                <div key={l}><p className="font-display text-3xl font-bold sm:text-4xl">{v}</p><p className="mt-1 font-mono text-xs text-white/55">{l}</p></div>
+              ))}
+            />
           </div>
         </Reveal>
       </PageHero>
@@ -73,6 +135,24 @@ export default function LucidPage() {
           ))}
         </div>
       </section>
+
+      {/* TECH ONLY: API + specs */}
+      <ForTech>
+        <section id="api" className="scroll-mt-20 bg-[#05090a] py-28 text-white">
+          <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+            <div>
+              <SectionHeading dark eyebrow="Deployment API" title="One endpoint per model." sub="Deploy from the model card and Lucid issues an endpoint URL and a request validator. Responses carry the probability of default, the score, the decision and SHAP contributions." />
+              <Reveal delay={0.1} className="mt-8">
+                <CodeSample title="credit-scoring-v1 · predict" request={apiReq} response={apiRes} note="Illustrative payload — the actual schema is generated from your model’s features." />
+              </Reveal>
+            </div>
+            <div>
+              <SectionHeading dark eyebrow="Under the hood" title="Technical specs." />
+              <Reveal delay={0.1} className="mt-8"><SpecTable rows={specs} /></Reveal>
+            </div>
+          </div>
+        </section>
+      </ForTech>
 
       {/* AGENT */}
       <section className="bg-paper py-28">
@@ -128,10 +208,10 @@ export default function LucidPage() {
 
       <section className="mx-auto max-w-4xl px-4 py-28 sm:px-6">
         <SectionHeading center eyebrow="FAQ" title="Questions, answered." />
-        <Reveal delay={0.1} className="mt-12"><FAQ items={faq} /></Reveal>
+        <Reveal delay={0.1} className="mt-12"><Aud business={<FAQ items={faq} />} tech={<FAQ items={techFaq} />} /></Reveal>
       </section>
 
-      <CTABand title="Bring your data. Leave with a model." scene="cube" />
+      <Aud business={<CTABand title="Bring your data. Leave with a model." scene="cube" />} tech={<CTABand title="Bring a dataset. Leave with an OOT report." sub="Send an anonymised sample and a target definition — we return Gini, AUC, PR-AUC and PSI against your current model, plus the generator and model configs." scene="cube" />} />
     </>
   );
 }

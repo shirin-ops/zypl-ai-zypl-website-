@@ -3,6 +3,40 @@ import { BarChart3, Inbox, FileSearch, SlidersHorizontal, Users, ScrollText, Lan
 import DecisionSimulator from "@/components/DecisionSimulator";
 import { Button, CTABand, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
 import SceneBg from "@/components/SceneBg";
+import { Aud, ForTech } from "@/components/Prefs";
+import { CodeSample, SpecTable } from "@/components/TechBlocks";
+
+const decReq = `POST /v1/decisions
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{
+  "application_id": "48213",
+  "model": "credit-scoring-v1",
+  "applicant": { "age": 34, "monthly_income": 1450, "dti": 0.31 },
+  "loan": { "amount": 3000, "term_months": 12 }
+}`;
+const decRes = `200 OK
+
+{
+  "application_id": "48213",
+  "score": 742,
+  "pd": 0.024,
+  "decision": "approve",
+  "stop_factors": [],
+  "reasons": ["Stable income", "Low debt-to-income"],
+  "model_version": "credit-scoring-v1"
+}`;
+const adminSpecs: [string, string][] = [
+  ["Inputs", "Single application via API · bulk upload · Excel"],
+  ["Decision logic", "Model score + PD cut-offs · stop-factors · business rules"],
+  ["Explainability", "SHAP contributions · AI comment · PDF export"],
+  ["Model lifecycle", "One-click export from Lucid · activate / archive · thresholds per model"],
+  ["Monitoring", "Data & prediction drift (Evidently) · dashboards"],
+  ["Access", "One-time passwords · roles & permissions · full audit log"],
+  ["Interface", "English · Russian · Arabic"],
+  ["Deployment", "On-prem or private cloud · REST API to LOS / core banking"],
+];
 
 export const metadata: Metadata = { title: "zypl.admin — real-time decisioning", description: "Turn trained AI models into live scoring services. Thresholds, stop-factors, SHAP explanations, dashboards, monitoring and audit — in one place." };
 
@@ -31,7 +65,7 @@ const faq = [
 export default function ZAdminPage() {
   return (
     <>
-      <PageHero scene="hub" eyebrow="zypl.admin · decisioning" title="From model to decision. In milliseconds." sub="zypl.admin turns trained AI models into live scoring services. Your risk team controls thresholds, rules and monitoring — without writing a ticket.">
+      <PageHero scene="hub" eyebrow="zypl.admin · decisioning" title="From model to decision. In milliseconds." sub="zypl.admin turns trained AI models into live scoring services. Your risk team controls thresholds, rules and monitoring — without writing a ticket." tech={{ eyebrow: "zypl.admin · decision engine", title: "Models, rules and monitoring behind one API.", sub: "Real-time scoring requests, PD cut-offs and stop-factors, SHAP reasons in every response, drift monitoring, role-based access and a full audit log — on-prem or in your private cloud." }}>
         <Reveal delay={0.5}>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button href="#simulator" variant="light">Try the simulator</Button>
@@ -81,12 +115,27 @@ export default function ZAdminPage() {
         </div>
       </section>
 
+      <ForTech>
+        <section id="api" className="scroll-mt-20 bg-[#05090a] py-28 text-white">
+          <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2">
+            <div>
+              <SectionHeading dark eyebrow="Integration" title="Your LOS sends an application. Gets a decision back." />
+              <Reveal delay={0.1} className="mt-8"><CodeSample title="decisions · create" request={decReq} response={decRes} note="Illustrative payload — fields follow the model and rules configured for your product." /></Reveal>
+            </div>
+            <div>
+              <SectionHeading dark eyebrow="Under the hood" title="Technical specs." />
+              <Reveal delay={0.1} className="mt-8"><SpecTable rows={adminSpecs} /></Reveal>
+            </div>
+          </div>
+        </section>
+      </ForTech>
+
       <section className="mx-auto max-w-4xl px-4 py-28 sm:px-6">
         <SectionHeading center eyebrow="FAQ" title="For your IT and risk teams." />
         <Reveal delay={0.1} className="mt-12"><FAQ items={faq} /></Reveal>
       </section>
 
-      <CTABand scene="hub" title="Put your models to work." sub="See zypl.admin running on your own scenarios in a 30-minute demo." />
+      <Aud business={<CTABand scene="hub" title="Put your models to work." sub="See zypl.admin running on your own scenarios in a 30-minute demo." />} tech={<CTABand scene="hub" title="Wire it into your stack." sub="Get API access to a sandbox and walk through the integration with our engineers." />} />
     </>
   );
 }

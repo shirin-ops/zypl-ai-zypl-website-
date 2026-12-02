@@ -3,6 +3,23 @@ import { Zap, Sparkles, Globe2, AlertTriangle, CloudLightning, Lock, Scale } fro
 import SyntheticScatter from "@/components/SyntheticScatter";
 import { Button, CTABand, Counter, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
 import SceneBg from "@/components/SceneBg";
+import { Aud, ForTech } from "@/components/Prefs";
+import { SpecTable } from "@/components/TechBlocks";
+
+const zganSpec: [string, string][] = [
+  ["Architecture", "Generator ⇄ discriminator (adversarial), outlier-focused sampling"],
+  ["Modes", "Fast · Medium · Advanced · Custom (batch size, epochs)"],
+  ["Diagnostics", "Training loss curves (binary cross-entropy) per epoch"],
+  ["Strengths", "Sharp minority-class and tail samples — defaults, fraud"],
+  ["Watch-outs", "Can overfit to synthetic rows at high shares"],
+];
+const zedgeSpec: [string, string][] = [
+  ["Architecture", "VAE encoder → latent diffusion → decoder"],
+  ["Diffusion config", "Time dimension · patience · EMA decay · checkpointing · gradient clip · β schedule (min / max)"],
+  ["VAE config", "Token dimension · layers · attention heads · decoder checkpoints"],
+  ["Strengths", "Stable, predictable output; complex temporal structure"],
+  ["Watch-outs", "Longer training, more hyper-parameters"],
+];
 
 export const metadata: Metadata = { title: "zGAN & zEDGE — synthetic data engines", description: "Patented synthetic data engines that teach credit, fraud and collections models the rare events their history barely contains." };
 
@@ -23,8 +40,8 @@ const faq = [
 export default function SyntheticPage() {
   return (
     <>
-      <PageHero scene="wave" eyebrow="zGAN & zEDGE · synthetic data" title="Teach your models the futures your data never saw." sub="Our patented engines generate realistic synthetic borrowers — especially the rare ones that matter most. Built into Lucid, usable without a single line of code.">
-        <Reveal delay={0.5}><div className="mt-10"><Button href="#compare" variant="light">Compare the engines</Button></div></Reveal>
+      <PageHero scene="wave" eyebrow="zGAN & zEDGE · synthetic data" title="Teach your models the futures your data never saw." sub="Our patented engines generate realistic synthetic borrowers — especially the rare ones that matter most. Built into Lucid, usable without a single line of code." tech={{ eyebrow: "zGAN & zEDGE · tabular generative models", title: "Generative models for the tails of your data.", sub: "zGAN (adversarial, outlier-focused) and zEDGE (VAE + latent diffusion) learn the joint distribution of mixed-type tabular data — including rare classes — and generate rows that pass fidelity and privacy checks before they reach training." }}>
+        <Reveal delay={0.5}><div className="mt-10 flex flex-wrap gap-3"><Button href="#compare" variant="light">Compare the engines</Button><Aud business={null} tech={<Button href="#method" variant="ghostDark">Method & configuration</Button>} /></div></Reveal>
       </PageHero>
 
       <section className="relative overflow-hidden bg-ink pb-28 pt-4">
@@ -84,6 +101,27 @@ export default function SyntheticPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-28 sm:px-6">
+        <ForTech>
+          <div id="method" className="scroll-mt-24 pb-24">
+            <SectionHeading eyebrow="Method & configuration" title="What you can tune — and what we check." sub="Both engines are trained on your prepared dataset and never on synthetic data. Output is checked for fidelity and privacy before it can be combined with real rows." />
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              <Reveal><div className="h-full rounded-3xl border border-line p-6"><p className="font-display text-2xl font-bold">zGAN</p><div className="mt-4"><SpecTable rows={zganSpec} dark={false} /></div></div></Reveal>
+              <Reveal delay={0.08}><div className="h-full rounded-3xl border border-line p-6"><p className="font-display text-2xl font-bold">zEDGE</p><div className="mt-4"><SpecTable rows={zedgeSpec} dark={false} /></div></div></Reveal>
+            </div>
+            <Reveal delay={0.1}>
+              <div className="mt-6 grid gap-3 md:grid-cols-4">
+                {[
+                  ["Fidelity", "Wasserstein distance and Kolmogorov–Smirnov score per numeric feature"],
+                  ["Privacy", "Privacy tests on generated data before it is used"],
+                  ["Recommended share", "5–10% of training rows; quality drops above ~30% in our R&D"],
+                  ["Mixing", "Combine ON (real + synthetic) or OFF; outlier share and total N set per run"],
+                ].map(([k, v]) => (
+                  <div key={k} className="rounded-2xl bg-paper p-5"><p className="font-semibold">{k}</p><p className="mt-1 text-sm text-muted">{v}</p></div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </ForTech>
         <SectionHeading eyebrow="Proof" title="Numbers, not adjectives." />
         <div className="mt-12 grid gap-4 md:grid-cols-4">
           {[
@@ -124,7 +162,7 @@ export default function SyntheticPage() {
         </div>
       </section>
 
-      <CTABand />
+      <Aud business={<CTABand />} tech={<CTABand title="Benchmark both engines on your data." sub="We run zGAN and zEDGE side by side on an anonymised sample and report fidelity, privacy and out-of-time lift for each." />} />
     </>
   );
 }
