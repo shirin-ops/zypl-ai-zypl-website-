@@ -118,7 +118,7 @@ export default function Home() {
 
       {/* PROBLEM — big statement */}
       <section className="relative overflow-hidden bg-ink py-32 text-white">
-        <SceneBg scene="swans" shade={0.66} />
+        <SceneBg scene="grid" shade={0.62} />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Aud
           business={<Reveal>
@@ -140,7 +140,7 @@ export default function Home() {
           ].map(([v, l, tv, tl], i) => (
             <Reveal key={v} delay={i * 0.1}>
               <div className="rounded-3xl border border-white/15 bg-black/30 p-8 backdrop-blur-md">
-                <p className="font-display text-5xl font-bold text-coral"><Aud business={v} tech={tv} /></p>
+                <p className="font-display text-5xl font-bold text-[#7dd3fc]"><Aud business={v} tech={tv} /></p>
                 <p className="mt-3 text-white/65"><Aud business={l} tech={tl} /></p>
               </div>
             </Reveal>
