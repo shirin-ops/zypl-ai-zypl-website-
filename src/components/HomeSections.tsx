@@ -2,7 +2,7 @@
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { RND_LABS_URL } from "@/lib/links";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, Building2, Landmark, Rocket, Sparkles, Brain, Workflow, LayoutDashboard, ShieldCheck, Coins, Siren, FileSpreadsheet, ArrowRight } from "lucide-react";
 
 const audiences = [
@@ -169,8 +169,21 @@ const stackScenes = ["wave", "dist", "pipeline", "hub"] as const;
 
 export function StackAccordion() {
   const [active, setActive] = useState(0);
+  const wrap = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const io = new IntersectionObserver(([e]) => {
+      setVisible(e.isIntersecting && !reduce);
+      el.querySelectorAll("video").forEach((v) => (e.isIntersecting && !reduce ? v.play().catch(() => {}) : v.pause()));
+    }, { rootMargin: "200px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="flex flex-col gap-3 md:h-[520px] md:flex-row">
+    <div ref={wrap} className="flex flex-col gap-3 md:h-[520px] md:flex-row">
       {stack.map((s, i) => {
         const on = active === i;
         const scene = stackScenes[i];
@@ -182,10 +195,20 @@ export function StackAccordion() {
             onFocus={() => setActive(i)}
             className={`group relative min-h-[260px] overflow-hidden rounded-3xl border border-white/10 bg-[#05090a] transition-[flex-grow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:min-h-0 ${on ? "border-brand-2/60 md:flex-[3.2]" : "md:flex-1"}`}
           >
-            {/* scene: still frame always, video only while expanded */}
+            {/* scene: still frame as poster, every card animates while the section is on screen */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/video/${scene}.jpg`} alt="" className={`absolute inset-0 h-full w-full object-cover contrast-[1.12] saturate-[1.3] transition duration-700 ${on ? "scale-105 brightness-110" : "scale-100 brightness-95"}`} />
-            {on && <video key={scene} src={`/video/${scene}.mp4`} poster={`/video/${scene}.jpg`} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full scale-105 object-cover brightness-110 contrast-[1.12] saturate-[1.3]" />}
+            {visible && (
+              <video
+                src={`/video/${scene}.mp4`}
+                poster={`/video/${scene}.jpg`}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className={`absolute inset-0 h-full w-full object-cover contrast-[1.12] saturate-[1.3] transition duration-700 ${on ? "scale-105 brightness-110" : "scale-100 brightness-95"}`}
+              />
+            )}
             <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#05090a]/95 via-[#05090a]/55 to-transparent" />
 
             <span className={`absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${s.color} text-ink`}>
