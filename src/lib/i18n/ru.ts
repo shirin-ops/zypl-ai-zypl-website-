@@ -1,5 +1,6 @@
 // English → Russian dictionary. Keys are the exact English UI strings (whitespace-normalised).
 const ru: Record<string, string> = {
+  "Learn more": "Подробнее",
   // ---------- Business / tech views ----------
   "Choose your view": "Выберите версию",
   "I’m on the business side": "Я из бизнеса",

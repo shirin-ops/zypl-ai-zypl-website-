@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import Link from "next/link";
 import { RND_LABS_URL } from "@/lib/links";
 import { useRef, useState } from "react";
-import { ArrowUpRight, Building2, Landmark, Rocket, Sparkles, Brain, Workflow, LayoutDashboard, ShieldCheck, Coins, Siren, FileSpreadsheet } from "lucide-react";
+import { ArrowUpRight, Building2, Landmark, Rocket, Sparkles, Brain, Workflow, LayoutDashboard, ShieldCheck, Coins, Siren, FileSpreadsheet, ArrowRight } from "lucide-react";
 
 const audiences = [
   {
@@ -160,6 +160,52 @@ export function PocTimeline({ tech = false }: { tech?: boolean }) {
           {i < list.length - 1 && <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-ink text-xs text-white md:grid">→</span>}
         </motion.div>
       ))}
+    </div>
+  );
+}
+
+/* ---------- Expanding-card accordion for the stack (hover to expand) ---------- */
+const stackScenes = ["wave", "dist", "pipeline", "hub"] as const;
+
+export function StackAccordion() {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="flex flex-col gap-3 md:h-[520px] md:flex-row">
+      {stack.map((s, i) => {
+        const on = active === i;
+        const scene = stackScenes[i];
+        return (
+          <Link
+            key={s.name}
+            href={s.href}
+            onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
+            className={`group relative min-h-[260px] overflow-hidden rounded-3xl border border-white/10 bg-[#05090a] transition-[flex-grow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:min-h-0 ${on ? "border-brand-2/60 md:flex-[3.2]" : "md:flex-1"}`}
+          >
+            {/* scene: still frame always, video only while expanded */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/video/${scene}.jpg`} alt="" className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${on ? "scale-105" : "scale-100 opacity-70 grayscale-[35%]"}`} />
+            {on && <video key={scene} src={`/video/${scene}.mp4`} poster={`/video/${scene}.jpg`} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />}
+            <div className={`absolute inset-0 bg-gradient-to-t from-[#05090a] via-[#05090a]/55 to-[#05090a]/10 transition-opacity duration-700 ${on ? "opacity-90" : "opacity-100"}`} />
+
+            <span className={`absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${s.color} text-ink`}>
+              <s.icon className="h-5 w-5" />
+            </span>
+            <ArrowUpRight className={`absolute right-5 top-5 h-5 w-5 transition ${on ? "text-brand-2" : "text-white/40"}`} />
+
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-white/50">0{i + 1} · {s.role}</p>
+              <p className={`mt-1 font-display font-bold text-white transition-all duration-500 ${on ? "text-3xl sm:text-4xl" : "text-xl md:[writing-mode:horizontal-tb]"}`}>{s.name}</p>
+              <div className={`grid transition-all duration-700 ${on ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 max-md:mt-3 max-md:grid-rows-[1fr] max-md:opacity-100"}`}>
+                <div className="overflow-hidden">
+                  <p className="max-w-md text-sm leading-relaxed text-white/75">{s.desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-2">Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                </div>
+              </div>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

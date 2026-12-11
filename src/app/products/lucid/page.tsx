@@ -3,7 +3,6 @@ import { Upload, ScanSearch, Wand2, Sparkles, BrainCircuit, Rocket, LineChart, L
 import AgentChat from "@/components/AgentChat";
 import LucidHowItWorks from "@/components/LucidHowItWorks";
 import { Button, CTABand, Eyebrow, FAQ, PageHero, Reveal, SectionHeading } from "@/components/ui";
-import SceneBg from "@/components/SceneBg";
 import { Aud, ForTech } from "@/components/Prefs";
 import { CodeSample, SpecTable } from "@/components/TechBlocks";
 

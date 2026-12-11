@@ -3,7 +3,7 @@ import { ArrowRight, Play } from "lucide-react";
 import HeroVisual from "@/components/HeroVisual";
 import ScrollShowcase from "@/components/ScrollShowcase";
 import SceneBg from "@/components/SceneBg";
-import { AudienceTabs, StackFlow, UseCases, PocTimeline } from "@/components/HomeSections";
+import { AudienceTabs, StackAccordion, UseCases, PocTimeline } from "@/components/HomeSections";
 import { Button, CTABand, Counter, Eyebrow, FAQ, Marquee, Reveal, SectionHeading, WordReveal } from "@/components/ui";
 import { Aud } from "@/components/Prefs";
 import { AudienceCards } from "@/components/AudienceChooser";
@@ -161,11 +161,10 @@ export default function Home() {
       </section>
 
       {/* STACK */}
-      <section className="relative overflow-hidden bg-ink py-28 text-white">
-        <SceneBg scene="pipeline" shade={0.68} />
+      <section className="relative overflow-hidden bg-[#05090a] py-28 text-white">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading dark eyebrow="The zypl stack" title={<>From synthetic data to a live decision.</>} sub="One standard stack, configured per client — not a bespoke build. Your team works on data mapping and integration; we bring the engines." />
-          <div className="mt-16"><StackFlow /></div>
+          <div className="mt-14"><StackAccordion /></div>
         </div>
       </section>
 
