@@ -184,9 +184,9 @@ export function StackAccordion() {
           >
             {/* scene: still frame always, video only while expanded */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/video/${scene}.jpg`} alt="" className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${on ? "scale-105" : "scale-100 opacity-70 grayscale-[35%]"}`} />
-            {on && <video key={scene} src={`/video/${scene}.mp4`} poster={`/video/${scene}.jpg`} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />}
-            <div className={`absolute inset-0 bg-gradient-to-t from-[#05090a] via-[#05090a]/55 to-[#05090a]/10 transition-opacity duration-700 ${on ? "opacity-90" : "opacity-100"}`} />
+            <img src={`/video/${scene}.jpg`} alt="" className={`absolute inset-0 h-full w-full object-cover contrast-[1.12] saturate-[1.3] transition duration-700 ${on ? "scale-105 brightness-110" : "scale-100 brightness-95"}`} />
+            {on && <video key={scene} src={`/video/${scene}.mp4`} poster={`/video/${scene}.jpg`} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full scale-105 object-cover brightness-110 contrast-[1.12] saturate-[1.3]" />}
+            <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#05090a]/95 via-[#05090a]/55 to-transparent" />
 
             <span className={`absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${s.color} text-ink`}>
               <s.icon className="h-5 w-5" />
