@@ -17,15 +17,15 @@ export const news = [
 ];
 
 export const team = [
-  { name: "Azizjon Azimi", photo: "/team/azizjon-azimi-color.jpg", role: "Founder & CEO", bio: "Stanford Knight-Hennessy Scholar, Forbes 30 Under 30 Asia. Harvard Kennedy School, NYU, United Nations.", initials: "AA" },
-  { name: "Shuhrat Khalilbekov", photo: "/team/shuhrat-khalilbekov-color.jpg", role: "VP Product", bio: "Former Head of AI with 7 years in ML. EY, Oliver Wyman, LSE, HSE.", initials: "SK" },
-  { name: "Mihir Modi", photo: "/team/mihir-modi-color.jpg", role: "VP Strategy", bio: "Former Strategy Manager at EY-Parthenon. London Business School, NYU Stern.", initials: "MM" },
-  { name: "Sergey Shulgin", photo: "/team/sergey-shulgin-color.jpg", role: "Head of R&D", bio: "Leads applied research behind zGAN, zEDGE and the next generation of synthetic data engines.", initials: "SS" },
+  { name: "Azizjon Azimi", linkedin: "https://www.linkedin.com/in/azizjon-azimi", photo: "/team/azizjon-azimi-color.jpg", role: "Founder & CEO", bio: "Stanford Knight-Hennessy Scholar, Forbes 30 Under 30 Asia. Harvard Kennedy School, NYU, United Nations.", initials: "AA" },
+  { name: "Shuhrat Khalilbekov", linkedin: "https://www.linkedin.com/in/shkhalilbekov", photo: "/team/shuhrat-khalilbekov-color.jpg", role: "VP Product", bio: "Former Head of AI with 7 years in ML. EY, Oliver Wyman, LSE, HSE.", initials: "SK" },
+  { name: "Mihir Modi", linkedin: "https://www.linkedin.com/in/mihir-modi-5b622284", photo: "/team/mihir-modi-color.jpg", role: "VP Strategy", bio: "Former Strategy Manager at EY-Parthenon. London Business School, NYU Stern.", initials: "MM" },
+  { name: "Sergey Shulgin", linkedin: "https://www.linkedin.com/in/sergey-shulgin-4464ab1", photo: "/team/sergey-shulgin-color.jpg", role: "Head of R&D", bio: "Leads applied research behind zGAN, zEDGE and the next generation of synthetic data engines.", initials: "SS" },
 ];
 
 export const board = [
-  { name: "David Halpert", photo: "/team/david-halpert-color.jpg", role: "Chairman of the Board", bio: "Founder and CIO of Prince Street Capital. 30+ years investing in emerging and frontier markets.", initials: "DH" },
-  { name: "Giovanni Everduin", photo: "/team/giovanni-everduin-color.jpg", role: "Director of the Board", bio: "Chief Strategy & Innovation Officer and Head of Ventures at Commercial Bank International (UAE).", initials: "GE" },
+  { name: "David Halpert", linkedin: "https://www.linkedin.com/in/david-halpert-16839a6", photo: "/team/david-halpert-color.jpg", role: "Chairman of the Board", bio: "Founder and CIO of Prince Street Capital. 30+ years investing in emerging and frontier markets.", initials: "DH" },
+  { name: "Giovanni Everduin", linkedin: "https://www.linkedin.com/in/geverduin", photo: "/team/giovanni-everduin-color.jpg", role: "Director of the Board", bio: "Chief Strategy & Innovation Officer and Head of Ventures at Commercial Bank International (UAE).", initials: "GE" },
 ];
 
 export const partners = [

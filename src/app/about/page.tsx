@@ -17,10 +17,23 @@ const awards = [
   "ISO/IEC 27001:2022 certified",
 ];
 
-function Person({ p, dark = false }: { p: { name: string; role: string; bio: string; initials: string; photo?: string }; dark?: boolean }) {
+function LinkedInIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+    </svg>
+  );
+}
+
+function Person({ p, dark = false }: { p: { name: string; role: string; bio: string; initials: string; photo?: string; linkedin?: string }; dark?: boolean }) {
   return (
     <div className={`group h-full overflow-hidden rounded-3xl transition ${dark ? "bg-white/[0.04] hover:bg-white/[0.08]" : "bg-paper hover:bg-ink hover:text-white"}`}>
       <div className="relative aspect-[4/5] overflow-hidden bg-[#d9dbdf]">
+        {p.linkedin && (
+          <a href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`} className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[#0a66c2] shadow-md transition hover:scale-110 hover:bg-white">
+            <LinkedInIcon className="h-4 w-4" />
+          </a>
+        )}
         {p.photo ? (
           <Image src={p.photo} alt={p.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top transition duration-700 group-hover:scale-105" />
         ) : (
@@ -32,6 +45,11 @@ function Person({ p, dark = false }: { p: { name: string; role: string; bio: str
       <p className="font-display text-xl font-bold">{p.name}</p>
       <p className={`text-sm font-semibold ${dark ? "text-lime" : "text-brand group-hover:text-lime"}`}>{p.role}</p>
       <p className={`mt-3 text-sm ${dark ? "text-white/60" : "text-muted group-hover:text-white/60"}`}>{p.bio}</p>
+      {p.linkedin && (
+        <a href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on LinkedIn`} className={`mt-4 inline-flex items-center gap-2 text-sm font-semibold transition ${dark ? "text-white/80 hover:text-white" : "text-brand group-hover:text-brand-2 hover:underline"}`}>
+          <LinkedInIcon className="h-4 w-4" /> LinkedIn
+        </a>
+      )}
       </div>
     </div>
   );
